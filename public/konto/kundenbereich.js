@@ -45,13 +45,14 @@
       cache: 'no-store', credentials: 'same-origin', redirect: 'error',
       signal: AbortSignal.timeout(15000), ...options
     });
-    if (!response.ok) throw new Error(response.status === 429 ? 'rate_limited' : 'unavailable');
+    if (!response.ok) throw new Error(response.status === 401 ? 'unauthenticated' : response.status === 429 ? 'rate_limited' : 'unavailable');
     return response.json();
   }
   function accessible(status) {
     return status.state === 'live' || (status.state === 'test' && !isStorefront);
   }
   if (page === 'kasse') {
+    if (new URL(location.href).searchParams.get('checkout') === 'cancelled') el('cancel-return').hidden = false;
     if (!plans.has(plan)) {
       message('Bitte wählen Sie zuerst Solo oder Team auf der Tarifseite.');
       return;
@@ -73,8 +74,9 @@
   const keyMode = typeof status.publishableKey === 'string'
     ? /^pk_(live|test)_[a-zA-Z0-9]+$/.exec(status.publishableKey)?.[1]
     : null;
+  const hosted = status.publishableKey === null;
   function canCheckout(key) {
-    return accessible(status) && keyMode === status.state && status.checkout?.[key] === true;
+    return accessible(status) && (keyMode === status.state || hosted) && status.checkout?.[key] === true;
   }
   if (page === 'abos') {
     const labels = [];
@@ -85,7 +87,7 @@
         labels.push(name);
       }
     }
-    let availabilityNotice = 'Aktuell erhalten Sie eine persönliche Offerte. Der Online-Abschluss ist noch nicht freigeschaltet.';
+    let availabilityNotice = 'Eine persönliche Offerte erhalten Sie per E-Mail.';
     availablePlans = labels;
     if (labels.length) availabilityNotice = status.state === 'test' ? 'Testumgebung für die Tarifauswahl.' : 'Online erhältlich: {plans}.';
     message(availabilityNotice);
@@ -107,27 +109,65 @@
     return;
   }
   if (!canCheckout(plan)) {
-    message('Der Online-Abschluss ist noch nicht freigeschaltet. Sie können diese Lizenz per persönlicher Offerte anfragen.');
+    message('Die Stripe-Kasse ist noch nicht freigeschaltet. Sie können eine Offerte anfragen.');
     return;
   }
-  message(status.state === 'test' ? 'Testumgebung. Verwenden Sie ausschliesslich Stripe-Testdaten.' : 'Das Zahlungsformular zeigt den fälligen Betrag vor dem verbindlichen Abschluss.');
+  const readyNotice = status.state === 'test' ? 'Testumgebung. Verwenden Sie ausschliesslich Stripe-Testdaten.' : 'Das Zahlungsformular zeigt den fälligen Betrag vor dem verbindlichen Abschluss.';
   const start = el('checkout-start');
+  function requireLogin() {
+    start.hidden = true;
+    const login = el('checkout-login');
+    const locale = location.pathname.match(/^\/(de|en|fr|it|ar)(?=\/)/)?.[0] || '';
+    login.href = locale + '/anmeldung/?purchase=' + plan;
+    login.hidden = false;
+    message('Für den Kauf wird die Lizenz Ihrem Passkey-Konto zugeordnet.');
+  }
+  try {
+    const profile = await jsonRequest('/api/account');
+    if (profile?.authenticated !== true) { requireLogin(); return; }
+  } catch (error) {
+    if (error.message === 'unauthenticated') requireLogin();
+    else message('Der Kontodienst ist gerade nicht erreichbar. Versuchen Sie es erneut.');
+    return;
+  }
+  message(readyNotice);
   start.hidden = false;
+  async function createSession() {
+    attempt ||= crypto.randomUUID();
+    return jsonRequest('/api/create-checkout', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({plan, requestId: attempt})
+    });
+  }
+  window.addEventListener?.('pageshow', event => {
+    if (event.persisted && hosted) {
+      start.disabled = false;
+      message(readyNotice);
+    }
+  });
   start.addEventListener('click', async () => {
     if (start.disabled) return;
     start.disabled = true;
     message('Das Zahlungsformular wird geladen …');
     let checkout;
     try {
-      attempt ||= crypto.randomUUID();
+      if (hosted) {
+        const session = await createSession();
+        if (typeof session.url !== 'string' || session.url.length > 8192 || /[\s\\]/.test(session.url)) throw new Error('checkout_url');
+        const url = new URL(session.url);
+        const prefix = '/c/pay/cs_' + status.state + '_';
+        if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password || url.search ||
+            !url.pathname.startsWith(prefix) || !/^[a-zA-Z0-9]{1,200}$/.test(url.pathname.slice(prefix.length))) {
+          throw new Error('checkout_url');
+        }
+        location.assign(url.href);
+        return;
+      }
       const Stripe = await loadStripe();
       const stripe = Stripe(status.publishableKey, { locale: window.AuthzI18n?.lang || 'de' });
       checkout = await stripe.createEmbeddedCheckoutPage({
         fetchClientSecret: async () => {
-          const result = await jsonRequest('/api/create-checkout', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ plan, requestId: attempt })
-          });
+          const result = await createSession();
           if (typeof result.clientSecret !== 'string' || !result.clientSecret) throw new Error('unavailable');
           return result.clientSecret;
         }
@@ -138,6 +178,7 @@
     } catch (error) {
       if (checkout) checkout.destroy();
       start.disabled = false;
+      if (error.message === 'unauthenticated') { requireLogin(); return; }
       message(error.message === 'rate_limited'
         ? 'Zu viele Versuche. Warten Sie einen Moment, bevor Sie das Zahlungsformular erneut öffnen.'
         : 'Das Zahlungsformular konnte nicht geöffnet werden. Versuchen Sie es erneut oder fordern Sie eine Offerte an.');

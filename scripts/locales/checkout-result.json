@@ -1,0 +1,86 @@
+{
+  "Sie sind aus dem Zahlungsformular zurückgekehrt. Prüfen Sie vor einem neuen Versuch Ihre Rechnungen im Kundenkonto.": [
+    "You have returned from checkout. Check the invoices in your account before trying again.",
+    "Vous avez quitté le formulaire de paiement. Consultez les factures de votre compte avant de réessayer.",
+    "Sei tornato dal modulo di pagamento. Controlla le fatture nel tuo account prima di riprovare.",
+    "عدت من نموذج الدفع. تحقّق من الفواتير في حسابك قبل المحاولة مرة أخرى."
+  ],
+  "Zahlung prüfen": [
+    "Verify payment",
+    "Vérifier le paiement",
+    "Verifica il pagamento",
+    "التحقّق من الدفع"
+  ],
+  "Den Kaufstatus können Sie im Kundenkonto prüfen.": [
+    "You can check your purchase status in your account.",
+    "Vous pouvez vérifier l’état de votre achat dans votre compte client.",
+    "Puoi controllare lo stato dell’acquisto nel tuo account.",
+    "يمكنك التحقّق من حالة الشراء في حسابك."
+  ],
+  "Mit AuthzLedger starten": [
+    "Get started with AuthzLedger",
+    "Prendre en main AuthzLedger",
+    "Inizia con AuthzLedger",
+    "البدء باستخدام AuthzLedger"
+  ],
+  "Freischaltung anfragen": [
+    "Request activation",
+    "Demander l’activation",
+    "Richiedi l’attivazione",
+    "طلب التفعيل"
+  ],
+  "Status erneut prüfen": [
+    "Check status again",
+    "Vérifier à nouveau",
+    "Ricontrolla lo stato",
+    "إعادة التحقّق من الحالة"
+  ],
+  "Ohne gültige Bestellreferenz lässt sich die Zahlung hier nicht prüfen.": [
+    "A valid order reference is needed to check this payment here.",
+    "Une référence de commande valide est nécessaire pour vérifier ce paiement ici.",
+    "Per verificare il pagamento qui serve un riferimento d’ordine valido.",
+    "يلزم مرجع طلب صالح للتحقّق من حالة الدفع هنا."
+  ],
+  "Der Zahlungsstatus wird geprüft …": [
+    "Checking payment status …",
+    "Vérification du paiement en cours…",
+    "Verifica del pagamento in corso…",
+    "جارٍ التحقّق من حالة الدفع…"
+  ],
+  "Testzahlung für AuthzLedger {plan} bestätigt.": [
+    "Test payment confirmed for AuthzLedger {plan}.",
+    "Paiement de test confirmé pour AuthzLedger {plan}.",
+    "Pagamento di prova confermato per AuthzLedger {plan}.",
+    "تم تأكيد الدفعة التجريبية لخطة AuthzLedger {plan}."
+  ],
+  "Zahlung für AuthzLedger {plan} bestätigt.": [
+    "Payment confirmed for AuthzLedger {plan}.",
+    "Paiement confirmé pour AuthzLedger {plan}.",
+    "Pagamento confermato per AuthzLedger {plan}.",
+    "تم تأكيد الدفع لخطة AuthzLedger {plan}."
+  ],
+  "Die Zahlung ist noch offen. Prüfen Sie den Status später erneut, bevor Sie nochmals bestellen.": [
+    "Payment is pending. Check the status again later before placing another order.",
+    "Le paiement est en attente. Revérifiez son état ultérieurement avant de passer une autre commande.",
+    "Il pagamento è in sospeso. Ricontrolla lo stato più tardi prima di effettuare un altro ordine.",
+    "الدفع معلّق. تحقّق من الحالة لاحقاً قبل تقديم طلب آخر."
+  ],
+  "Diese Bestellsitzung ist abgelaufen. Für eine neue Bestellung wählen Sie den Tarif erneut aus.": [
+    "This checkout session has expired. To place a new order, select your plan again.",
+    "Cette session de paiement a expiré. Pour passer une nouvelle commande, sélectionnez à nouveau votre formule.",
+    "La sessione di pagamento è scaduta. Per un nuovo ordine seleziona di nuovo il piano.",
+    "انتهت صلاحية جلسة الدفع هذه. لتقديم طلب جديد، اختر خطتك مجدداً."
+  ],
+  "Die Zahlung konnte noch nicht bestätigt werden. Prüfen Sie den Status erneut oder öffnen Sie das Kundenkonto.": [
+    "Payment could not be confirmed. Check again or open your account.",
+    "Le paiement n’a pas pu être confirmé. Réessayez ou ouvrez votre compte client.",
+    "Non è stato possibile confermare il pagamento. Riprova o apri il tuo account.",
+    "تعذّر تأكيد الدفع. تحقّق مرة أخرى أو افتح حسابك."
+  ],
+  "Wählen Sie unter Downloads das Paket für Ihre Plattform. Für die kommerzielle Freischaltung kontaktieren Sie uns mit Ihrer Bestelladresse.": [
+    "Select the package for your platform under Downloads. For commercial activation, contact us using the email address from your order.",
+    "Choisissez le paquet correspondant à votre plateforme dans les téléchargements. Pour l’activation commerciale, contactez-nous avec l’adresse e-mail de votre commande.",
+    "Scegli il pacchetto per la tua piattaforma nella pagina dei download. Per l’attivazione commerciale contattaci usando l’indirizzo e-mail dell’ordine.",
+    "اختر من صفحة التنزيلات الحزمة المناسبة لنظامك. للتفعيل التجاري، تواصل معنا باستخدام عنوان البريد الإلكتروني الذي استخدمته للطلب."
+  ]
+}

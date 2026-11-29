@@ -1,0 +1,80 @@
+{
+  "Mit PayPal bezahlen": [
+    "Pay with PayPal",
+    "Payer avec PayPal",
+    "Paga con PayPal",
+    "الدفع باستخدام PayPal"
+  ],
+  "Für PayPal mit Passkey anmelden": [
+    "Sign in with your passkey to use PayPal",
+    "Se connecter avec une clé d’accès pour utiliser PayPal",
+    "Accedi con la passkey per utilizzare PayPal",
+    "سجّل الدخول بمفتاح المرور لاستخدام PayPal"
+  ],
+  "Ich wähle Solo für CHF 1’200 pro Jahr mit jährlicher Verlängerung.": [
+    "I choose Solo for CHF 1,200 per year, renewed annually.",
+    "Je choisis Solo à CHF 1 200 par an, avec renouvellement annuel.",
+    "Scelgo Solo a CHF 1’200 all’anno, con rinnovo annuale.",
+    "أختار Solo مقابل 1,200 فرنك سويسري سنوياً، مع التجديد السنوي."
+  ],
+  "Ich wähle Team für CHF 4’800 pro Jahr mit jährlicher Verlängerung.": [
+    "I choose Team for CHF 4,800 per year, renewed annually.",
+    "Je choisis Team à CHF 4 800 par an, avec renouvellement annuel.",
+    "Scelgo Team a CHF 4’800 all’anno, con rinnovo annuale.",
+    "أختار Team مقابل 4,800 فرنك سويسري سنوياً، مع التجديد السنوي."
+  ],
+  "Weiter zu PayPal": [
+    "Continue to PayPal",
+    "Continuer vers PayPal",
+    "Continua su PayPal",
+    "المتابعة إلى PayPal"
+  ],
+  "PayPal-Testumgebung. Verwenden Sie ein Sandbox-Käuferkonto.": [
+    "PayPal test environment. Use a sandbox buyer account.",
+    "Environnement de test PayPal. Utilisez un compte acheteur sandbox.",
+    "Ambiente di test PayPal. Utilizza un conto acquirente sandbox.",
+    "بيئة اختبار PayPal. استخدم حساب مشتري تجريبي."
+  ],
+  "PayPal-Zahlung bestätigt. Ihre Jahreslizenz finden Sie im Kundenkonto.": [
+    "PayPal payment confirmed. Your annual licence is in your account.",
+    "Paiement PayPal confirmé. Votre licence annuelle figure dans votre compte.",
+    "Pagamento PayPal confermato. Trovi la licenza annuale nel tuo account.",
+    "تم تأكيد دفعة PayPal. ستجد الترخيص السنوي في حسابك."
+  ],
+  "PayPal-Testzahlung bestätigt.": [
+    "PayPal test payment confirmed.",
+    "Paiement de test PayPal confirmé.",
+    "Pagamento di prova PayPal confermato.",
+    "تم تأكيد دفعة PayPal التجريبية."
+  ],
+  "Diese PayPal-Bestellung ist beendet.": [
+    "This PayPal order has ended.",
+    "Cette commande PayPal est terminée.",
+    "Questo ordine PayPal è terminato.",
+    "انتهى طلب PayPal هذا."
+  ],
+  "Melden Sie sich mit dem Passkey Ihres Kaufs an.": [
+    "Sign in with the passkey you used for this purchase.",
+    "Connectez-vous avec la clé d’accès utilisée pour cet achat.",
+    "Accedi con la passkey utilizzata per questo acquisto.",
+    "سجّل الدخول بمفتاح المرور المستخدم عند الشراء."
+  ],
+  "Prüfen Sie Ihre bestehende PayPal-Bestellung im Kundenkonto.": [
+    "Check your existing PayPal order in your account.",
+    "Vérifiez votre commande PayPal existante dans votre compte.",
+    "Controlla l’ordine PayPal esistente nel tuo account.",
+    "تحقّق من طلب PayPal الحالي في حسابك."
+  ],
+  "Das Zahlungsformular ist gerade nicht verfügbar.": [
+    "Checkout is currently unavailable.",
+    "Le formulaire de paiement est actuellement indisponible.",
+    "Il modulo di pagamento non è al momento disponibile.",
+    "نموذج الدفع غير متاح حالياً."
+  ],
+  "PayPal meldet eine vollständige oder teilweise Rückerstattung.": [
+    "PayPal reports a full or partial refund.",
+    "PayPal indique un remboursement total ou partiel.",
+    "PayPal segnala un rimborso totale o parziale.",
+    "يشير PayPal إلى استرداد المبلغ بالكامل أو جزئياً."
+  ]
+}
