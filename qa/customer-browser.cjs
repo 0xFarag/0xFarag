@@ -39,7 +39,14 @@ for(const width of [320,1280]) test('offline customer navigation and responsive 
   const {page,hosts,posts,errors}=await openPage(t,offline,width);
   await page.goto(origin+'/abos/');
   await page.getByRole('status').filter({hasText:'persönliche Offerte'}).waitFor();
-  await page.getByRole('link',{name:'Solo auswählen'}).click();
+  for (const [key, name] of [['solo','Solo'], ['team','Team']]) {
+    const card = page.locator('#' + key);
+    const offer = card.getByRole('link',{name:'Offerte per E-Mail anfragen'});
+    assert.equal(await offer.getAttribute('href'),'mailto:contact@authzledger.com?subject=AuthzLedger%20' + name);
+    assert.equal(await card.getByRole('link',{name:name + ' auswählen'}).count(),0);
+  }
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.goto(origin+'/kasse/?plan=solo');
   await page.getByRole('status').filter({hasText:'noch nicht freigeschaltet'}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Zahlungsformular öffnen'}).count(),0);
   assert.equal(await page.locator('#price').innerText(),'CHF 1’200 / Jahr');
@@ -49,6 +56,18 @@ for(const width of [320,1280]) test('offline customer navigation and responsive 
   assert.equal(await page.locator('input,form').count(),0);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(posts,[]);assert.deepEqual([...new Set(hosts)],['authzledger.com']);assert.deepEqual(errors,[]);
+});
+test('partially enabled pricing only offers checkout for that tariff', async t => {
+  const {page,hosts,posts} = await openPage(t, {...live, checkout:{solo:false,team:true}});
+  await page.goto(origin+'/abos/');
+  await page.getByRole('status').filter({hasText:'Online erhältlich: Team.'}).waitFor();
+  assert.equal(await page.locator('#solo').getByRole('link',{name:'Offerte per E-Mail anfragen'}).count(),1);
+  const team = page.locator('#team').getByRole('link',{name:'Team auswählen'});
+  assert.equal(await team.getAttribute('href'),'/kasse/?plan=team');
+  await team.click();
+  await page.getByRole('button',{name:'Zahlungsformular öffnen'}).waitFor();
+  assert.equal(await page.locator('#price').innerText(),'CHF 4’800 / Jahr');
+  assert.deepEqual(posts,[]); assert.deepEqual([...new Set(hosts)],[new URL(origin).host]);
 });
 test('enabled checkout asks for an intentional start, sends one plan, then mounts Stripe',async t=>{
   const {page,hosts,posts,errors}=await openPage(t,live);

@@ -3,27 +3,59 @@
 <html lang="de-CH"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Downloads und Offline-Prüfwerkzeuge · AuthzLedger</title>
+<meta name="theme-color" content="#071722">
 <meta name="description" content="AuthzLedger Recipient Studio, Empfängerprüfer und kostenfreie Offline-Werkzeuge für Kubernetes-RBAC und lokale Dateien herunterladen.">
 <link rel="canonical" href="https://authzledger.com/downloads/"><link rel="icon" href="../assets/authzledger-icon.png">
-<link rel="stylesheet" href="../install.css"><link rel="stylesheet" href="../farag.css"><link rel="stylesheet" href="/downloads/downloads.css">
-</head><body>
+<link rel="stylesheet" href="../install.css"><link rel="stylesheet" href="../farag.css"><link rel="stylesheet" href="/abos/angebot.css"><link rel="stylesheet" href="/downloads/downloads.css">
+</head><body class="journey download-page">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
-<header><nav class="wrap" aria-label="Hauptnavigation"><a class="wordmark" href="../"><img src="../assets/authzledger-logo.png" alt="" width="42" height="42">AuthzLedger</a><div class="download-nav"><a href="/#werkzeuge">Arbeitsbereich</a><a href="/installation.html">Installation</a><a href="/abos/">Abos</a><a href="/konto/">Kundenkonto</a></div></nav></header>
+<header><div class="wrap journey-header">
+  <a class="wordmark" href="../"><img src="../assets/authzledger-logo.png" alt="" width="42" height="42">AuthzLedger</a>
+  <nav class="journey-nav" aria-label="Hauptnavigation"><a href="/#werkzeuge">Arbeitsbereich</a><a href="/installation.html">Installation</a><a href="/abos/">Abos</a><a class="account-link" href="/konto/">Kundenkonto</a></nav>
+</div></header>
 <main id="inhalt">
-<section class="intro"><div class="wrap"><p class="meta">AuthzLedger</p><h1>Downloads</h1><p>Installieren Sie die Team-Workbench oder laden Sie die eigenständigen Werkzeuge zur Empfängerprüfung herunter.</p></div></section>
-<div class="wrap content"><p><a href="/downloads/stable/">Downloads der stabilen Methode 1.5.0</a></p>
+  <section class="journey-hero">
+    <div class="wrap hero-layout">
+      <div><h1>Downloads</h1><p>Installieren Sie die Team-Workbench oder laden Sie die eigenständigen Werkzeuge zur Empfängerprüfung herunter.</p></div>
+      <div class="hero-aside"><a class="hero-reference" href="/downloads/stable/">Downloads der stabilen Methode 1.5.0</a></div>
+    </div>
+  </section>
+  <div class="wrap download-layout">
+    <nav class="download-index" aria-label="Downloads">
+      <a href="#team">Team-Workbench für eigene Fälle</a>
+      <a href="#studio">Studio und Kommandozeile</a>
+      <a href="#cli">Weitere Plattformen und Formate</a>
+      <a href="#pruefwerkzeuge">Kostenfreie Offline-Prüfwerkzeuge</a>
+      <a href="#integritaet">Vor der ersten Prüfung</a>
+    </nav>
+    <div class="content download-content">
 <section id="team"><p class="meta">AuthzLedger Team · 1.5.0.6</p><h2>Team-Workbench für eigene Fälle</h2><p>Installieren Sie AuthzLedger Team lokal oder auf Ihrem Server und melden Sie sich mit Ihrem Teamkonto an. Fünf Rollen regeln den Zugriff auf Fälle und signierte Übergaben.</p>
 <p>Importieren Sie Exporte von Neo4j, BloodHound, Nessus, Burp Suite, OWASP ZAP, Nuclei, Nikto und sqlmap in ein Dossier. Für jede gespeicherte Version steht automatisch ein Managementbericht als HTML und JSON bereit.</p>
 <p class="line-links"><a href="https://github.com/0xFarag/0xFarag/blob/team-1.5.0.6/packaging/team/README.md">Installationsanleitung</a><a href="https://github.com/0xFarag/0xFarag/blob/team-1.5.0.6/packaging/team/README.md#erster-prüflauf">Ersten Bericht erstellen</a></p>
-<ul class="platforms"><li><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/AuthzLedger-Team-1.5.0.6-Windows-x64.exe">Windows-Anwendung (x64)</a></li>
-<li><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team_1.5.0.6-1_all.deb">Debian-Paket mit Desktop-Eintrag</a></li>
-<li><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team-1.5.0.6-1-any.pkg.tar.zst">Arch-Paket</a></li>
-<li><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/PKGBUILD">PKGBUILD</a></li>
-<li><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team-1.5.0.6-linux-amd64.docker.tar.gz">Docker-Image für Linux (amd64)</a></li>
-<li><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team-1.5.0.6-linux-amd64.oci.tar">OCI-Archiv</a></li>
+<div class="platform-grid">
+<div class="platform-pack">
+  <h3>Windows x64</h3>
+  <div class="package-links"><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/AuthzLedger-Team-1.5.0.6-Windows-x64.exe">Windows-Anwendung (x64)</a>
+    <a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/SHA256SUMS">Prüfsummen aller Teampakete</a></div>
+  <p class="package-note">Die EXE trägt keine Authenticode-Signatur.</p>
+</div>
+<div class="platform-pack">
+  <h3>Debian / Ubuntu</h3>
+  <div class="package-links"><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team_1.5.0.6-1_all.deb">Debian-Paket mit Desktop-Eintrag</a></div>
+</div>
+<div class="platform-pack">
+  <h3>Arch Linux</h3>
+  <div class="package-links"><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team-1.5.0.6-1-any.pkg.tar.zst">Arch-Paket</a><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/PKGBUILD">PKGBUILD</a></div>
+</div>
+<div class="platform-pack">
+  <h3>Docker</h3>
+  <div class="package-links"><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team-1.5.0.6-linux-amd64.docker.tar.gz">Docker-Image für Linux (amd64)</a><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team-1.5.0.6-linux-amd64.oci.tar">OCI-Archiv</a></div>
+</div>
+</div>
+<ul class="related-packages">
 <li><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/authzledger-team-1.5.0.6.tar.gz">Quellarchiv</a></li>
 <li id="burp"><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/AuthzLedger-Burp-Export-1.5.0.6.jar">Burp-Erweiterung für den Belegexport (JAR)</a></li>
-<li><a href="https://github.com/0xFarag/0xFarag/releases/download/team-1.5.0.6/SHA256SUMS">Prüfsummen aller Teampakete</a></li></ul>
+</ul>
 <p class="line-links"><a href="https://github.com/0xFarag/0xFarag/blob/team-1.5.0.6/integrations/burp/README.md">Burp-Erweiterung installieren</a><a href="https://github.com/0xFarag/0xFarag/blob/team-1.5.0.6/docs/Team-Login-RBAC.md">Rollen und Berechtigungen</a></p></section>
 <section id="studio"><p class="meta">Recipient Studio · Preview 3</p><h2>Studio und Kommandozeile</h2>
 <div class="cards studio">
@@ -41,5 +73,5 @@
 <ul class="platforms"><li><div><h3>Kubernetes-RBAC und Dateiprüfung</h3><p>Vergleichen Sie Berechtigungen zweier Kubernetes-Exporte mit Node.js 22+. Prüfen Sie lokale Dateien mit Python 3.10+ und auf Wunsch mit einem bereits installierten ClamAV. Das ZIP enthält den Quellcode und beide Anleitungen.</p></div><div class="choices"><a href="/downloads/pruefwerkzeuge/AuthzLedger-Offline-Pruefwerkzeuge.zip" download>Prüfwerkzeuge als ZIP</a></div></li></ul>
 <p class="line-links"><a href="/downloads/pruefwerkzeuge/SHA256SUMS.txt">SHA-256 für das Werkzeugpaket</a><a href="/rbac/">RBAC im Browser prüfen</a><a href="/dateipruefung/">Datei im Browser prüfen</a></p></section>
 <section id="integritaet"><h2>Vor der ersten Prüfung</h2><p>Vergleichen Sie den SHA-256-Wert des Downloads mit der Prüfsumme seiner Ausgabe. Für die spätere Prüfung einer Kundenübergabe benötigen Sie den unabhängig bestätigten öffentlichen Schlüssel des Absenders.</p><p class="line-links"><a href="../installation.html#integritaet">Prüfsumme unter Windows oder Linux vergleichen</a><a href="../installation.html#pruefen">Übergabe prüfen</a></p></section>
-</div></main><footer><div class="wrap"><a class="wordmark" href="../">AuthzLedger</a><p>© Nasser Aldin Farag (0xFarag). All rights reserved.</p><p><a href="../LICENSE.txt">Lizenz</a> · <a href="../NOTICE.txt">Drittanbieterhinweise</a></p></div></footer>
+</div></div></main><footer><div class="wrap"><a class="wordmark" href="../">AuthzLedger</a><p>© Nasser Aldin Farag (0xFarag). All rights reserved.</p><p><a href="../LICENSE.txt">Lizenz</a> · <a href="../NOTICE.txt">Drittanbieterhinweise</a></p></div></footer>
 </body></html>

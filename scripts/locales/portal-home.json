@@ -70,5 +70,101 @@
     "Événements Falco et événements EDR/SIEM normalisés relatifs à Cobalt Strike",
     "Eventi Falco ed eventi EDR/SIEM normalizzati relativi a Cobalt Strike",
     "أحداث Falco وأحداث EDR وSIEM الموحّدة المرتبطة بـ Cobalt Strike"
+  ],
+  "Workbench für Berechtigungsnachweise": [
+    "Workbench for access control evidence",
+    "Atelier de vérification des contrôles d’accès",
+    "Ambiente di verifica dei controlli di accesso",
+    "مساحة عمل للتحقق من أدلة صلاحيات الوصول"
+  ],
+  "Vom Befund zum": [
+    "From finding to",
+    "Du constat à la",
+    "Dal rilievo alla",
+    "من نتيجة الفحص إلى"
+  ],
+  "prüfbaren Beleg.": [
+    "verifiable evidence.",
+    "preuve vérifiable.",
+    "prova verificabile.",
+    "دليل يمكن التحقق منه."
+  ],
+  "Bringen Sie Werkzeugberichte, Berechtigungen und Retests in einem Dossier zusammen. Bei der Übergabe sieht Ihr Kunde, welche Korrektur belegt ist und welche Fälle offen sind.": [
+    "Collect tool reports, permissions and retest results in one case file. At handover, your client can see which fixes were verified and which cases remain open.",
+    "Réunissez les rapports de vos outils, les autorisations et les résultats des contre-tests dans un dossier. À sa réception, votre client voit quels correctifs ont été vérifiés et quels cas restent ouverts.",
+    "Riunite in un dossier i rapporti degli strumenti, le autorizzazioni e i risultati delle verifiche successive. Alla consegna il cliente vede quali correzioni sono state verificate e quali casi restano aperti.",
+    "اجمعوا تقارير الأدوات والصلاحيات ونتائج إعادة الاختبار في ملف واحد. عند التسليم، يرى العميل الإصلاحات التي جرى التحقق منها والحالات التي ما زالت مفتوحة."
+  ],
+  "Laborbeispiel · Retest C": [
+    "Lab example · Retest C",
+    "Exemple de laboratoire · Contre-test C",
+    "Esempio di laboratorio · Verifica C",
+    "مثال مختبري · إعادة الاختبار C"
+  ],
+  "Prüfprotokoll als JSON öffnen": [
+    "Open the verification record as JSON",
+    "Ouvrir le procès-verbal de vérification au format JSON",
+    "Aprire il verbale di verifica in formato JSON",
+    "فتح سجل التحقق بصيغة JSON"
+  ],
+  "Signierte Übergabe": [
+    "Signed handover",
+    "Dossier de remise signé",
+    "Dossier di consegna firmato",
+    "ملف تسليم موقّع"
+  ],
+  "Fall eins": [
+    "Case one",
+    "Premier cas",
+    "Primo caso",
+    "الحالة الأولى"
+  ],
+  "Fall zwei": [
+    "Case two",
+    "Deuxième cas",
+    "Secondo caso",
+    "الحالة الثانية"
+  ],
+  "Snapshot · SHA-256": [
+    "Snapshot · SHA-256",
+    "Instantané · SHA-256",
+    "Istantanea · SHA-256",
+    "لقطة · SHA-256"
+  ],
+  "Lokale Prüfung": [
+    "Local verification",
+    "Vérification locale",
+    "Verifica locale",
+    "تحقق محلي"
+  ],
+  "Eine Übergabe erhalten?": [
+    "Received a handover?",
+    "Vous avez reçu un dossier ?",
+    "Avete ricevuto un dossier?",
+    "هل استلمتم ملف تسليم؟"
+  ],
+  "Prüfen Sie die Signatur und gleichen Sie den Bericht mit dem Original ab. Dafür brauchen Sie die Übergabe und den öffentlichen Schlüssel des Ausstellers.": [
+    "Verify the signature and compare the report with the original. You will need the handover and the issuer’s public key.",
+    "Vérifiez la signature et comparez le rapport à l’original. Munissez-vous du dossier de remise et de la clé publique de l’émetteur.",
+    "Verificate la firma e confrontate il rapporto con l’originale. Vi servono il dossier di consegna e la chiave pubblica dell’emittente.",
+    "تحققوا من التوقيع وقارنوا التقرير بالأصل. ستحتاجون إلى ملف التسليم والمفتاح العام للجهة المُصدرة."
+  ],
+  "Einmalig für zwei benannte Nutzer und ein autorisiertes Mandat. CHF 1’200 werden auf Team oder Consultancy angerechnet, wenn der Abschluss innert 30 Tagen nach dokumentierter Pilotabnahme erfolgt.": [
+    "One-time fee for two named users and one authorised engagement. A credit of CHF 1,200 applies to a Team or Consultancy contract signed within 30 days of documented pilot acceptance.",
+    "Prix unique pour deux utilisateurs nommés et un mandat autorisé. Une somme de CHF 1’200 est déduite du prix de Team ou Consultancy si le contrat est signé dans les 30 jours suivant la réception documentée du pilote.",
+    "Prezzo una tantum per due utenti nominativi e un incarico autorizzato. Per un contratto Team o Consultancy sottoscritto entro 30 giorni dall’accettazione documentata del progetto pilota vengono accreditati CHF 1’200.",
+    "رسم يُدفع مرة واحدة لمستخدمَين محدّدَين ومهمة واحدة مصرّح بها. يُخصم مبلغ 1,200 فرنك سويسري من قيمة عقد Team أو Consultancy إذا أُبرم خلال 30 يوماً من توثيق قبول المشروع التجريبي."
+  ],
+  "Die EXE trägt keine Authenticode-Signatur.": [
+    "The executable has no Authenticode signature.",
+    "L’exécutable ne porte pas de signature Authenticode.",
+    "Il file eseguibile non ha una firma Authenticode.",
+    "الملف التنفيذي غير موقّع بتقنية Authenticode."
+  ],
+  "Bringen Sie Burp-Aufzeichnungen oder einen ZAP-Bericht und die zugehörigen Kontrollbelege mit. Ihr Reviewer verfolgt einen Befund bis zur Kontrolle, erkennt offene Retests und prüft die Signatur der Übergabe mit dem unabhängig bestätigten öffentlichen Schlüssel des Absenders.": [
+    "Bring Burp captures or a ZAP report along with the supporting control evidence. Your reviewer traces a finding to its control, identifies outstanding retests and verifies the handover signature using the sender’s independently confirmed public key.",
+    "Apportez des captures Burp ou un rapport ZAP, accompagnés des preuves de contrôle correspondantes. La personne chargée de la revue relie un constat au contrôle associé, repère les contre-tests en attente et vérifie la signature du dossier à l’aide de la clé publique de l’expéditeur, confirmée par un canal indépendant.",
+    "Portate le registrazioni di Burp o un rapporto ZAP e le relative evidenze di controllo. Chi effettua la revisione risale dal rilievo al controllo corrispondente, individua i casi ancora da verificare e controlla la firma del dossier con la chiave pubblica del mittente confermata tramite un canale indipendente.",
+    "أحضروا تسجيلات Burp أو تقرير ZAP مع أدلة الضوابط المرتبطة بها. يتتبع المراجع إحدى نتائج الفحص حتى الضابط المرتبط بها، ويحدّد الحالات التي تنتظر إعادة الاختبار، ثم يتحقق من توقيع ملف التسليم باستخدام المفتاح العام للمُرسِل بعد تأكيده عبر قناة مستقلة."
   ]
 }

@@ -1,0 +1,208 @@
+/* © Nasser Aldin Farag (0xFarag). All rights reserved. */
+@font-face {
+  font-family: Outfit;
+  src: url('/assets/type/Outfit.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url('/assets/type/Fraunces.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+body.journey {
+  --ink: #0b2634;
+  --muted: #48606a;
+  --paper: #f7f8f5;
+  --line: #cdd7d4;
+  --dark: #071722;
+  --deep: #102b39;
+  --teal: #43d6cf;
+  --link: #075d59;
+  --gold: #c8a66b;
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 1.03rem/1.55 Outfit, system-ui, sans-serif;
+}
+.journey .wrap {
+  width: min(76rem, calc(100% - clamp(2.5rem, 8vw, 8rem)));
+  margin-inline: auto;
+}
+.journey > header, .journey > footer {
+  color: #eaf0ed;
+  background: var(--dark);
+  border: 0;
+}
+.journey > header { border-bottom: 1px solid #2b4149; }
+.journey .journey-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 2rem;
+  min-height: 4.5rem;
+  padding-block: .65rem;
+}
+.journey-header :is(.brand, .wordmark) {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #f5f7ef;
+  font: 650 1.32rem/1.15 Outfit, system-ui, sans-serif;
+  letter-spacing: -.035em;
+  text-decoration: none;
+}
+.journey-header :is(.brand, .wordmark) img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.journey .journey-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: .2rem clamp(.8rem, 2.25vw, 2rem);
+  min-height: 0;
+}
+.journey .journey-nav a {
+  padding-block: .57rem;
+  color: #c8d7d7;
+  text-decoration: none;
+  font: 520 .96rem/1.3 Outfit, system-ui, sans-serif;
+}
+.journey .journey-nav a:is(:hover, :focus-visible, [aria-current="page"]) { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+.journey .journey-nav .account-link {
+  padding: .55rem .9rem;
+  color: #f6f7ef;
+  border: 1px solid #577177;
+  border-radius: .35rem;
+}
+.journey :is(a, button, select, input):focus-visible { outline: 3px solid #168789; outline-offset: 3px; }
+.journey :is(header, footer, .journey-hero) :is(a, button):focus-visible { outline-color: #6bece2; }
+.journey .skip:focus { z-index: 30; color: var(--ink); background: #fff; }
+.journey .journey-hero {
+  background: radial-gradient(ellipse at 95% 110%, #123643, transparent 60%), var(--dark);
+  border-bottom: 1px solid #31505c;
+  color: #f4f6ec;
+}
+.journey .hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(12rem, .9fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(3rem, 7vw, 6.4rem) clamp(2.6rem, 5.5vw, 5rem);
+}
+.journey .journey-hero h1 {
+  margin: 0;
+  max-width: 18ch;
+  color: #f4f7ef;
+  font: 470 clamp(3rem, 6.4vw, 5.9rem)/1.03 Fraunces, Georgia, serif;
+  letter-spacing: -.055em;
+  overflow-wrap: break-word;
+}
+.journey .journey-hero p { margin: 1.1rem 0 0; max-width: 49ch; color: #c8d9d9; font-size: clamp(1.08rem, 1.65vw, 1.3rem); }
+.journey .hero-aside { padding-block-start: 1rem; border-block-start: 1px solid #4d777a; }
+.journey .hero-reference { display: inline-block; color: #73e1d9; font-weight: 560; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.journey .hero-reference:hover { color: white; }
+.journey :is(h2, h3) { color: var(--ink); letter-spacing: -.035em; }
+.journey footer { padding-block: 2.25rem; }
+.journey footer .wrap { padding-block: 0; }
+.journey footer a { color: #edf4f1; }
+.journey footer :is(p, small) { color: #b6c9ca; }
+.journey :is(section[id], li[id]) { scroll-margin-block-start: 1.4rem; }
+.offer-page .offer-content { padding-block: clamp(2.5rem, 5vw, 4.8rem); }
+.offer-page .plan-status {
+  margin: 0 0 1.4rem;
+  padding: .7rem 1rem;
+  border-inline-start: 3px solid #27817d;
+  background: #e6eeea;
+  color: #284b50;
+  font-size: .97rem;
+}
+.offer-page .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.offer-page .plans .card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.3rem, 2.6vw, 2.55rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid #87a9a6;
+  border-radius: .55rem;
+}
+.offer-page .plans .team { background: var(--deep); border-color: var(--deep); border-top-color: var(--teal); color: #f4f7ef; }
+.offer-page .plans .pilot { background: #f3efe5; border-top-color: var(--gold); }
+.offer-page .plans h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 580; }
+.offer-page .plans .price { margin: clamp(1.5rem, 3.5vw, 3.2rem) 0 1.25rem; font: 470 clamp(2.3rem, 3.95vw, 3.8rem)/1.02 Fraunces, Georgia, serif; letter-spacing: -.06em; }
+.offer-page .price span, .offer-page .price small { font: 510 .9rem/1.3 Outfit, system-ui, sans-serif; letter-spacing: .015em; }
+.offer-page .price small { margin-top: .45rem; }
+.offer-page .plans .team :is(h2, .price) { color: #f4f7ef; }
+.offer-page .plans .team .price small, .offer-page .plans .team > p:not(.price) { color: #bcd4d3; }
+.offer-page .card > p:not(.price) { color: var(--muted); }
+.offer-page .card-action { margin-top: auto; padding-top: 1.65rem; }
+.offer-page :is(.primary, .secondary) {
+  margin: 0;
+  padding: .7rem .95rem;
+  max-width: 100%;
+  color: #173740;
+  border: 1px solid #70888a;
+  border-radius: .3rem;
+  background: transparent;
+  font: 580 1rem/1.4 Outfit, system-ui, sans-serif;
+}
+.offer-page .card.team .primary { color: #06242c; border-color: var(--teal); background: var(--teal); }
+.offer-page :is(.primary, .secondary):hover { background: #e4ece8; color: var(--ink); }
+.offer-page .card.team .primary:hover { background: #86eee5; }
+.offer-page .fine { margin: 1rem 0 clamp(2.5rem, 6vw, 5.5rem); }
+.offer-page .offer-pilot {
+  padding: clamp(1.3rem, 3.3vw, 3rem);
+  background: #e7efec;
+  border: 1px solid #bdcfca;
+  border-radius: .5rem;
+}
+.offer-page .offer-pilot h2 { font: 490 clamp(1.85rem, 3.6vw, 3.25rem)/1.12 Fraunces, Georgia, serif; }
+.offer-page .offer-pilot .primary { background: var(--ink); border-color: var(--ink); color: #f4f7ef; }
+.offer-page .offer-pilot .primary:hover { background: #19434e; }
+.offer-page .text-link { color: var(--link); }
+.offer-page .offer-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.75rem);
+  margin: clamp(2.25rem, 5vw, 4rem) 0;
+}
+.offer-page .offer-option {
+  padding: 1.25rem 0;
+  border-block-start: 1px solid #9eb3b1;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  gap: 1.3rem;
+}
+.offer-page .offer-option h2, .offer-page .offer-investor h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.offer-page .offer-option > a { margin-top: auto; }
+.offer-page .proof-offer-form {
+  max-width: 50rem;
+  margin-block: 2.5rem 1rem;
+  border-radius: .55rem;
+  border-color: var(--line);
+}
+.offer-page .proof-offer-form h3 { margin: 0; font: 480 clamp(1.7rem, 3.2vw, 2.7rem)/1.1 Fraunces, Georgia, serif; }
+.offer-page .proof-offer-form p { margin: .75rem 0; }
+.offer-page .proof-offer-form form { margin-top: 1.25rem; }
+.offer-page .proof-offer-form input:not([type=checkbox]) { border-radius: .25rem; border-color: #718788; }
+.offer-page .proof-offer-form button { border-radius: .25rem; }
+.offer-page .offer-investor { margin-top: 3rem; }
+@media (max-width: 52rem) {
+  .offer-page .plans, .offer-page .offer-options { grid-template-columns: 1fr; }
+  .offer-page .plans .price { margin-top: 1.25rem; }
+  .offer-page .offer-option { padding-bottom: .2rem; }
+}
+@media (max-width: 48rem) {
+  .journey .hero-layout { grid-template-columns: 1fr; gap: 1.65rem; }
+  .journey .hero-aside { max-width: 27rem; }
+}
+@media (max-width: 36rem) {
+  .journey .journey-header { align-items: flex-start; gap: .15rem; }
+  .journey .journey-nav { width: 100%; gap: .05rem .85rem; }
+  .journey .journey-nav a { font-size: .9rem; }
+  .journey .journey-nav .account-link { padding: .45rem .55rem; }
+}

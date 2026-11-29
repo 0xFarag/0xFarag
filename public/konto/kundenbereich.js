@@ -70,10 +70,21 @@
     message('Die Verfügbarkeit ist momentan nicht abrufbar. Laden Sie die Seite erneut oder kontaktieren Sie Nasser Aldin Farag.');
     return;
   }
+  const keyMode = typeof status.publishableKey === 'string'
+    ? /^pk_(live|test)_[a-zA-Z0-9]+$/.exec(status.publishableKey)?.[1]
+    : null;
+  function canCheckout(key) {
+    return accessible(status) && keyMode === status.state && status.checkout?.[key] === true;
+  }
   if (page === 'abos') {
-    const labels = accessible(status)
-      ? [...plans].filter(([key]) => status.checkout?.[key] === true).map(([, value]) => value[0])
-      : [];
+    const labels = [];
+    for (const [key, [name]] of plans) {
+      if (canCheckout(key)) {
+        el('enquiry-' + key).hidden = true;
+        el('checkout-' + key).hidden = false;
+        labels.push(name);
+      }
+    }
     let availabilityNotice = 'Aktuell erhalten Sie eine persönliche Offerte. Der Online-Abschluss ist noch nicht freigeschaltet.';
     availablePlans = labels;
     if (labels.length) availabilityNotice = status.state === 'test' ? 'Testumgebung für die Tarifauswahl.' : 'Online erhältlich: {plans}.';
@@ -95,8 +106,7 @@
     message(status.state === 'test' ? 'Testumgebung für das Kundenportal.' : 'Die Anmeldung öffnet sich im geschützten Stripe-Kundenportal.');
     return;
   }
-  const publishable = typeof status.publishableKey === 'string' && status.publishableKey.startsWith('pk_' + status.state + '_');
-  if (!accessible(status) || status.checkout?.[plan] !== true || !publishable) {
+  if (!canCheckout(plan)) {
     message('Der Online-Abschluss ist noch nicht freigeschaltet. Sie können diese Lizenz per persönlicher Offerte anfragen.');
     return;
   }

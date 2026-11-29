@@ -1,25 +1,150 @@
 /* © Nasser Aldin Farag (0xFarag). All rights reserved. */
-.intro .wrap { padding: 3.1rem 0; }
-.intro h1 { margin-top: .2em; }
-.content .meta { color: #49606a; margin-bottom: .5rem; }
-.studio { grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); }
-.studio article { padding: 1.45rem; justify-content: space-between; gap: .6rem; }
-.content .file { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem; padding: .7rem .9rem; background: var(--midnight); border-radius: .2rem; color: #fff; text-decoration: none; }
-.content .file:hover, .content .file:focus-visible { background: var(--royal); text-decoration: underline; }
-.file span { color: #ead4a8; font-size: .9rem; }
-.platforms { list-style: none; padding: 0; }
-.platforms li { border-bottom: 1px solid var(--line); padding: 1rem 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: .9rem; max-width: none; }
-.platforms p { margin: .2rem 0; color: var(--muted); }
-.choices { display: flex; justify-content: flex-end; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; }
-.choices a { font-weight: 620; color: var(--royal); }
-@media(max-width: 38rem) {
-  .platforms li { grid-template-columns: 1fr; }
-  .choices { justify-content: flex-start; }
+.download-layout {
+  display: grid;
+  grid-template-columns: minmax(11rem, .82fr) minmax(0, 2.7fr);
+  gap: clamp(2rem, 6.1vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 6vw, 5.2rem);
 }
-
-.download-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.35rem 1.15rem; }
-@media(max-width:36rem) {
-  header nav.wrap { flex-wrap:wrap; gap:.15rem .9rem; padding-block:.5rem; }
-  .download-nav { justify-content:flex-start; gap:.25rem .85rem; font-size:.95rem; }
-  .download-nav a { padding-block:.4rem; }
+.download-index {
+  display: grid;
+  align-content: start;
+  position: sticky;
+  top: 1rem;
+  border-top: 2px solid #2b7474;
+}
+.download-index a {
+  display: block;
+  padding: .8rem .1rem;
+  color: #2a4d53;
+  border-bottom: 1px solid var(--line);
+  font-size: .96rem;
+  line-height: 1.35;
+  font-weight: 500;
+  text-decoration: none;
+}
+.download-index a:is(:hover, :focus-visible) { color: var(--link); background: #e8eeea; text-decoration: underline; text-underline-offset: .22em; }
+.download-page .download-content { min-width: 0; padding: 0; }
+.download-page .content section {
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+.download-page .content section:first-child { padding-top: 0; }
+.download-page .content section:last-child { border-bottom: 0; padding-bottom: 0; }
+.download-page .content .meta {
+  color: #395f60;
+  margin: 0 0 .72rem;
+  font: 570 .9rem/1.4 Outfit, system-ui, sans-serif;
+  letter-spacing: .045em;
+}
+.download-page .content h2 {
+  margin: 0 0 1.2rem;
+  max-width: 24ch;
+  font: 480 clamp(1.9rem, 3.4vw, 3.15rem)/1.09 Fraunces, Georgia, serif;
+  letter-spacing: -.045em;
+}
+.download-page .content section > p:not(.meta):not(.line-links) { max-width: 66ch; margin-block: .65rem; color: var(--muted); }
+.download-page .content a:not(.file) { color: var(--link); text-underline-offset: .22em; }
+.download-page .content a:hover { text-decoration-thickness: 2px; }
+.download-page .content h3 { margin: 0; font: 580 1.2rem/1.25 Outfit, system-ui, sans-serif; }
+.download-page .line-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.4rem;
+  margin: 1rem 0 0;
+  font-size: .98rem;
+  font-weight: 560;
+}
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin-block: 1.75rem 1rem;
+}
+.platform-pack {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: white;
+  padding: 1.15rem 1.2rem;
+}
+.platform-pack h3 { border-bottom: 1px solid #e2e9e5; padding-bottom: .6rem; }
+.package-links { display: grid; align-content: start; gap: .5rem; }
+.package-links a { width: fit-content; font-size: .96rem; }
+.related-packages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.15rem;
+  padding: .9rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+.related-packages li { margin: 0; font-size: .95rem; }
+.download-page .studio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1.3rem 0;
+}
+.download-page .studio article {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: .45rem;
+  background: #fff;
+}
+.studio article p, .platforms p { margin: .45rem 0 0; color: var(--muted); }
+.download-page .studio .file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .85rem;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: .62rem .85rem;
+  border-radius: .25rem;
+  background: var(--deep);
+  color: #fff;
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 550;
+}
+.download-page .studio .file:hover { background: #19434e; }
+.file span { color: #c6e1dc; font: 400 .88rem/1.35 Outfit, system-ui, sans-serif; }
+.platforms { margin: 1.35rem 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+.platforms li {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: start;
+  gap: 1rem 2rem;
+  padding: 1.15rem 0;
+  margin: 0;
+  max-width: none;
+  border-bottom: 1px solid var(--line);
+}
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-weight: 550; }
+.download-page #integritaet {
+  margin-top: 2.3rem;
+  padding: clamp(1.3rem, 3.3vw, 2.4rem);
+  background: #e6efeb;
+  border: 1px solid #b9ceca;
+  border-radius: .45rem;
+}
+.download-page #integritaet h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); }
+.download-page .skip:focus { color: var(--ink); }
+@media (max-width: 53rem) {
+  .download-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .download-index { display: flex; flex-wrap: wrap; position: static; gap: .4rem 1.2rem; padding-block: .8rem; border-block: 1px solid var(--line); }
+  .download-index a { padding: .25rem 0; border: 0; text-decoration: underline; }
+}
+@media (max-width: 38rem) {
+  .platform-grid, .download-page .studio, .platforms li { grid-template-columns: 1fr; }
+  .platforms li { gap: .6rem; }
 }

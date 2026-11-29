@@ -13,6 +13,10 @@ const offline = {state:'offline',checkout:{solo:false,team:false},portal:false,p
 async function visit(page, url, status, options = {}) {
   const ids = ['status','price','plan-title','portal','checkout-start','embedded','enquiry'];
   const elements = Object.fromEntries(ids.map(id => [id,{hidden:true,textContent:'',addEventListener(_,fn) {this.click=fn;}}]));
+  for (const plan of ['solo', 'team']) {
+    elements['enquiry-' + plan] = {hidden: false};
+    elements['checkout-' + plan] = {hidden: true};
+  }
   const calls = [], scripts = [], mounts = [];
   let key, removed = 0, currentFailures = options.failPosts || 0;
   const context = {
@@ -81,6 +85,20 @@ test('portal navigation always passes the same-origin provider check',async()=>{
 test('plan listing distinguishes available plans and unpublished ones',async()=>{
   const {elements}=await visit('abos','https://authzledger.com/abos/',{...open,checkout:{team:true}});
   assert.match(elements.status.textContent,/Team/); assert.doesNotMatch(elements.status.textContent,/Solo/);
+  assert.equal(elements['checkout-team'].hidden, false);
+  assert.equal(elements['enquiry-team'].hidden, true);
+  assert.equal(elements['checkout-solo'].hidden, true);
+  assert.equal(elements['enquiry-solo'].hidden, false);
+});
+test('unavailable or mismatched billing keeps the personal offer for each tariff', async () => {
+  for (const state of [offline, testMode, {...open, publishableKey:null}, {...open, publishableKey:'pk_live_'}, {...open, publishableKey:'pk_test_fixture'}]) {
+    const {elements} = await visit('abos', 'https://authzledger.com/abos/', state);
+    for (const plan of ['solo', 'team']) {
+      assert.equal(elements['checkout-' + plan].hidden, true);
+      assert.equal(elements['enquiry-' + plan].hidden, false);
+    }
+    assert.match(elements.status.textContent, /persönliche Offerte/);
+  }
 });
 test('previews expose a labelled test checkout and only load Stripe upon explicit action',async()=>{
   const state=await visit('kasse','https://example.test/kasse/?plan=team',testMode);

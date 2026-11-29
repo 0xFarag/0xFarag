@@ -7,7 +7,6 @@
 <meta property="og:title" content="AuthzLedger · Workbench für Berechtigungsnachweise"><meta property="og:type" content="website"><meta property="og:description" content="Prüfen Sie eigene Belege, vergleichen Sie Berechtigungen und dokumentieren Sie Retests. Arbeiten Sie im Browser oder in der lokal installierten Team-Workbench.">
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script><link rel="stylesheet" href="farag.css">
-<link rel="stylesheet" href="/startseite.css">
 <link rel="stylesheet" href="/proof-cockpit/cockpit.css"><script type="module" src="/proof-cockpit/cockpit.mjs"></script>
 <link rel="canonical" href="https://authzledger.com/">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/authzledger-icon.png">
@@ -19,27 +18,57 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="0xFarag · SHOW THE PROOF. · AuthzLedger · From scope to proof">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/proof-brand.css"><link rel="stylesheet" href="/desk.css"><script defer src="/desk.js"></script><script type="module" src="/pilot.mjs"></script></head><body class="home">
+<link rel="stylesheet" href="/proof-brand.css"><link rel="stylesheet" href="/desk.css"><script defer src="/desk.js"></script><script type="module" src="/pilot.mjs"></script><link rel="stylesheet" href="/produktseite.css"></head><body class="home">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header class="head"><div class="wrap nav">
   <a class="brand" href="/" aria-label="AuthzLedger – Startseite"><img src="assets/authzledger-logo.png" alt="" width="40" height="40"><span>AuthzLedger <small>0xFarag</small></span></a>
   <nav class="wide-nav" aria-label="Hauptnavigation"><a href="/#werkzeuge">Prüfwerkzeuge</a><a href="/workbench/">Workbench</a><a href="/downloads/">Downloads</a><a href="/fachzugang/">Fachzugang</a><a href="/abos/">Preise</a><a href="/lab.html">Lab</a></nav>
-  <div class="proof-nav-actions"><a href="/downloads/stable/">1.5.0 holen</a><button type="button" data-desk-open aria-expanded="false" aria-controls="authz-desk">Desk fragen</button></div>
+  <div class="proof-nav-actions"><button type="button" data-desk-open aria-expanded="false" aria-controls="authz-desk">Desk fragen</button></div>
   <a class="head-cta" href="/anmeldung/">Anmelden</a>
   <details class="mobile-nav"><summary>Menü</summary><nav aria-label="Mobile Hauptnavigation"><a href="/anmeldung/">Anmelden</a><a href="/#werkzeuge">Prüfwerkzeuge</a><a href="/workbench/">Workbench</a><a href="/downloads/">Downloads</a><a href="/fachzugang/">Fachzugang</a><a href="/abos/">Preise</a><a href="/lab.html">Lab</a></nav></details>
 </div></header>
 <main id="inhalt">
 <section class="hero" aria-labelledby="produkt-titel">
-  <div class="wrap hero-grid">
+  <div class="hero-stage"><div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="release"><span aria-hidden="true"></span>Authorization Intelligence, built on evidence</p>
-      <h1 id="produkt-titel">Wer hat Zugriff? <em>Was wurde behoben?</em></h1>
-      <p class="lead">Öffnen Sie Ihre Werkzeugberichte gemeinsam im Browser. Vergleichen Sie Beobachtungen zum selben Host und erstellen Sie einen Bericht. Ihre Quelldateien bleiben auf Ihrem Gerät.</p>
+      <p class="release"><span aria-hidden="true"></span>Workbench für Berechtigungsnachweise</p>
+      <h1 id="produkt-titel">Vom Befund zum <em>prüfbaren Beleg.</em></h1>
+      <p class="lead">Bringen Sie Werkzeugberichte, Berechtigungen und Retests in einem Dossier zusammen. Bei der Übergabe sieht Ihr Kunde, welche Korrektur belegt ist und welche Fälle offen sind.</p>
       <div class="actions">
-        <a class="btn start-primary" href="/import/">Werkzeugportal öffnen</a> <a class="text-link" href="/workbench/">Workbench öffnen</a>
-        <a class="btn ghost" href="/downloads/#team">Team-Workbench installieren</a>
-      </div><div class="proof-quick"><a href="#werkzeuge">Prüfwerkzeug wählen</a><a href="/dateipruefung/">Datei untersuchen</a><a href="/anmeldung/">Website-Anmeldung</a><a href="/studio/">Team-Anmeldung</a><a href="/downloads/#burp">Burp-Erweiterung herunterladen</a>
+        <a class="btn start-primary" href="/import/">Werkzeugportal öffnen</a>
+        <a class="btn ghost" href="#beweis-cockpit">Übergabe prüfen</a>
       </div>
+    </div>
+    <div class="dossier-preview" role="group" aria-labelledby="dossier-caption">
+      <div class="dossier-shell">
+        <div class="dossier-ribbon">
+          <span class="dossier-label"><i aria-hidden="true"></i>Laborbeispiel · Retest C</span>
+          <a href="/proof/mixed-c-result.json" dir="ltr" aria-label="Prüfprotokoll als JSON öffnen">JSON</a>
+        </div>
+        <div class="dossier-paper">
+          <div class="dossier-docket"><span>AuthzLedger</span><span dir="ltr">Ed25519</span></div>
+          <p class="dossier-title" id="dossier-caption">Signierte Übergabe</p>
+          <dl class="dossier-ledger">
+            <div><dt>Fall eins</dt><dd><i class="case-pass" aria-hidden="true"></i>Korrektur bestätigt</dd></div>
+            <div><dt>Fall zwei</dt><dd><i class="case-open" aria-hidden="true"></i>Nicht nachgeprüft</dd></div>
+          </dl>
+          <div class="document-hash"><span>Snapshot · SHA-256</span><code dir="ltr">15158eb8c3c8…90de2a2b1dfb</code></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="hero-paths"><div class="wrap">
+    <a href="#werkzeuge">Prüfwerkzeug wählen</a>
+    <a href="/workbench/">Workbench öffnen</a>
+    <a href="/downloads/#team">Team-Workbench installieren</a>
+    <a href="/downloads/stable/">1.5.0 holen</a>
+  </div></div>
+  <div class="verification-zone"><div class="wrap verify-layout">
+    <div class="verify-intro">
+      <p class="kicker">Lokale Prüfung</p>
+      <h2>Eine Übergabe erhalten?</h2>
+      <p>Prüfen Sie die Signatur und gleichen Sie den Bericht mit dem Original ab. Dafür brauchen Sie die Übergabe und den öffentlichen Schlüssel des Ausstellers.</p>
+      <div class="proof-quick"><a href="/dateipruefung/">Datei untersuchen</a><a href="/anmeldung/">Website-Anmeldung</a><a href="/studio/">Team-Anmeldung</a><a href="/downloads/#burp">Burp-Erweiterung herunterladen</a></div>
     </div>
     <form class="proof-box" id="beweis-cockpit" aria-labelledby="proof-title">
       <header><h2 id="proof-title">Beweis-Cockpit</h2><span lang="en">Ed25519</span></header>
@@ -69,7 +98,7 @@
         <noscript><p>Aktivieren Sie JavaScript für die lokale Signaturprüfung.</p></noscript>
       </div>
     </form>
-  </div>
+  </div></div>
 </section>
 <section id="proof-result" class="section proof-result" aria-labelledby="proof-result-title" hidden><div class="wrap">
   <div class="proof-result-heading"><h2 id="proof-result-title" tabindex="-1">Geprüfte Übergabe</h2><button type="button" id="proof-clear">Dateien und Ergebnis entfernen</button></div>
