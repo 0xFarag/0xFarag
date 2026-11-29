@@ -11,7 +11,7 @@ const testMode = {...open,state:'test',publishableKey:'pk_test_fixture'};
 const offline = {state:'offline',checkout:{solo:false,team:false},portal:false,publishableKey:null};
 
 async function visit(page, url, status, options = {}) {
-  const ids = ['status','price','plan-title','portal','checkout-start','embedded','enquiry'];
+  const ids = ['status','price','plan-title','portal','checkout-start','checkout-login','embedded','enquiry'];
   const elements = Object.fromEntries(ids.map(id => [id,{hidden:true,textContent:'',addEventListener(_,fn) {this.click=fn;}}]));
   for (const plan of ['solo', 'team']) {
     elements['enquiry-' + plan] = {hidden: false};
@@ -41,6 +41,7 @@ async function visit(page, url, status, options = {}) {
         if(options.networkFail) throw new Error('network');
         return {ok:true,json:async()=>status};
       }
+      if(p==='/api/account') return {ok:!options.guest,status:options.guest?401:200,json:async()=>({authenticated:!options.guest})};
       assert.equal(p,'/api/create-checkout');
       if(currentFailures-->0) return {ok:false,status:429};
       return {ok:true,json:async()=>({clientSecret:'mock-secret'})};
@@ -91,7 +92,7 @@ test('plan listing distinguishes available plans and unpublished ones',async()=>
   assert.equal(elements['enquiry-solo'].hidden, false);
 });
 test('unavailable or mismatched billing keeps the personal offer for each tariff', async () => {
-  for (const state of [offline, testMode, {...open, publishableKey:null}, {...open, publishableKey:'pk_live_'}, {...open, publishableKey:'pk_test_fixture'}]) {
+  for (const state of [offline, testMode, {...open, publishableKey:undefined}, {...open, publishableKey:'pk_live_'}, {...open, publishableKey:'pk_test_fixture'}]) {
     const {elements} = await visit('abos', 'https://authzledger.com/abos/', state);
     for (const plan of ['solo', 'team']) {
       assert.equal(elements['checkout-' + plan].hidden, true);
@@ -103,7 +104,7 @@ test('unavailable or mismatched billing keeps the personal offer for each tariff
 test('previews expose a labelled test checkout and only load Stripe upon explicit action',async()=>{
   const state=await visit('kasse','https://example.test/kasse/?plan=team',testMode);
   assert.equal(state.elements['checkout-start'].hidden,false);assert.match(state.elements.status.textContent,/Testumgebung/);
-  assert.equal(state.calls.length,1); assert.deepEqual(state.scripts,[]);
+  assert.equal(state.calls.length,2); assert.deepEqual(state.scripts,[]);
   await state.elements['checkout-start'].click();
   assert.deepEqual(state.scripts,['https://js.stripe.com/endive/stripe.js']);assert.equal(state.key,'pk_test_fixture');
   assert.deepEqual(state.mounts,['#embedded']);assert.match(state.elements.status.textContent,/Testumgebung/);
@@ -122,11 +123,20 @@ test('a recoverable checkout error reuses the attempt UUID and never forwards cl
 });
 test('blocked third-party JavaScript never causes a checkout POST',async()=>{
   const state=await visit('kasse','https://authzledger.com/kasse/?plan=solo',open,{failJs:true});
-  await state.elements['checkout-start'].click(); assert.deepEqual(state.mounts,[]);assert.equal(state.calls.length,1);
+  await state.elements['checkout-start'].click(); assert.deepEqual(state.mounts,[]);assert.equal(state.calls.length,2);
   assert.equal(state.removed,1); assert.equal(state.elements['checkout-start'].disabled,false);
 });
 test('return page does not declare payment, charge or access successful from a URL',()=>{
   const html=fs.readFileSync(path.join(__dirname,'../public/kasse/abschluss/index.html'),'utf8');
-  assert.doesNotMatch(html,/bezahlt|erfolgreich|freigeschaltet|<script|session_id/i);
+  assert.doesNotMatch(html,/bezahlt|erfolgreich|freigeschaltet|session_id/i);
   assert.match(html,/href="\/konto\/"/);
+  assert.match(html,/<div id="product-next" hidden>/);
+  assert.match(html,/<script defer src="\/kasse\/abschluss\/status.js"/);
+});
+
+test('unsigned buyer gets a fixed passkey continuation, without a payment request',async()=>{
+  const state=await visit('kasse','https://authzledger.com/kasse/?plan=team',open,{guest:true});
+  assert.equal(state.elements['checkout-start'].hidden,true);
+  assert.equal(state.elements['checkout-login'].href,'/anmeldung/?purchase=team');
+  assert.equal(state.calls.some(([path])=>path==='/api/create-checkout'),false);
 });

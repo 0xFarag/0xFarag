@@ -53,6 +53,7 @@ h2 { letter-spacing: -.025em; font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 
 .line-item { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
 .line-item > div { max-width: 42rem; } .line-item p, .sidebar p, .panel > p { margin-top: .8rem; }
 .line-item > a { flex-shrink: 0; }
+.account-grid > div > .panel + .panel { margin-top: 1.5rem; }
 .account-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: clamp(1.5rem,6vw,4rem); align-items: start; }
 .checkout-grid { grid-template-columns: minmax(0,2.2fr) minmax(0,1fr); }
 .sidebar { border-top: 2px solid var(--gold); padding-top: 1.3rem; }

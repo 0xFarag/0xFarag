@@ -30,6 +30,13 @@ function message(key = '', error = false) {
   el('status').toggleAttribute('data-error', error);
 }
 function drawAccount() {
+  const plan = new URL(location.href).searchParams.get('purchase');
+  const resume = el('purchase-return');
+  const purchase = plan === 'solo' || plan === 'team';
+  const locale = location.pathname.match(/^\/(de|en|fr|it|ar)(?=\/)/)?.[0] || '';
+  resume.href = locale + (purchase ? '/kasse/?plan='+plan : '/konto/#jahreslizenzen');
+  resume.textContent = t(purchase ? 'Zur Kasse' : 'Meine Jahreslizenzen');
+  resume.hidden = !account;
   el('heading').textContent = t(account ? 'Mein Website-Konto' : 'Anmeldung');
   el('account-id').textContent = account?.id ?? '';
   el('account-created').textContent = account ? new Intl.DateTimeFormat(
