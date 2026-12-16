@@ -2,7 +2,7 @@
 
 # Nasser Aldin Farag · 0xFarag
 
-**[AuthzLedger 1.5.0 — assessment suite, source and downloads →](https://github.com/0xFarag/0xFarag/releases/tag/v1.5.0)**
+**[AuthzLedger · Verifiable pentest handovers](https://authzledger.com/)** · [Verify a sample](https://authzledger.com/pruefen/)
 
 **Penetration Testing · Web & API Security · Security Engineering**  
 Zürich, Switzerland
@@ -11,47 +11,30 @@ I bring more than ten years of system engineering experience and a background in
 
 My focus is application security, authorization testing and security automation. I build reproducible working examples that make technical reasoning and remediation inspectable.
 
-**Open to permanent roles in penetration testing, Web/API security, AppSec and security engineering in Switzerland.** I am also the creator of AuthzLedger, an authorization testing and evidence workbench for pentesters and AppSec teams.
+**Open to permanent roles in penetration testing, Web/API security, AppSec and security engineering in Switzerland.** I also build AuthzLedger, a local evidence workbench for pentesters and AppSec teams.
 
 [LinkedIn](https://www.linkedin.com/in/nasser-aldin-farag-974697412/) · [GitHub projects](https://github.com/0xFarag?tab=repositories) · [YouTube](https://www.youtube.com/@0xFarag) · [TryHackMe](https://tryhackme.com/p/0xFarag)
 
-## AuthzLedger 1.5.0
+<a name="authzledger-150"></a>
+
+## AuthzLedger · Verifiable pentest handovers
 
 <a href="https://authzledger.com/"><img src="assets/authzledger-logo.png" alt="AuthzLedger website" width="72" height="72"></a>
 
-### From permitted scope to reproducible evidence.
+**Which fixes can your client accept, and which still need a retest?**
 
-**One local assessment suite for expert pentesters and AppSec teams.**
+AuthzLedger connects observations from an authorized engagement to the agreed scope and supporting controls. Raw evidence stays local. The reviewer selects what to share in a frozen JSON, HTML and PDF snapshot with an Ed25519-signed inventory.
 
-Connect permitted scope, captured traffic, discovery, controlled checks, reproducible findings, selective retests and signed handover. Studio and CLI share the same services and execution context.
-
-**[DOWNLOAD 1.5.0 →](https://github.com/0xFarag/0xFarag/releases/tag/v1.5.0)** · **[EXPLORE THE SUITE →](AUTHZLEDGER.md)** · **[RUN THE LOCAL DEMOS →](AUTHZLEDGER.md#run-the-150-suite)**
-
-### Discover → Assess → Prove → Retest → Handover
-
-| Capability | Delivered in 1.5.0 |
+| Example from a selective retest | What the recipient can conclude |
 | :--- | :--- |
-| **Engagement workspace** | Persistent assessments with explicit scope, rules-of-engagement references, credential references, expiry and budgets. |
-| **Recon and inventory** | Bounded HTTP/API discovery and explicit TCP service probes; one surface catalog with retained provenance. |
-| **Specialist-tool integration** | Burp raw, ZAP JSON+, HAR and OpenAPI; selected offline Nmap XML and Nuclei JSONL result adapters. Imported assertions remain hints. |
-| **Controlled assessment** | Versioned authorization, business-logic and selected web checks with prerequisite controls, observable predicates and explicit evidence levels. |
-| **Controlled PoCs** | Reproducible experiments, bounded Minimal Reproducer and explicitly approved static playbooks. |
-| **Selective retest** | Source-bound comparisons preserve the original evidence and keep omitted work visible as `not_retested`. |
-| **Reporting and handover** | JSON, HTML and PDF from one frozen snapshot; impact, remediation, coverage and an Ed25519-signed file inventory. |
+| Statement access · `fix_verified` | The correction was verified for the recorded roles and version. |
+| Export access · `not_retested` | The export was outside this retest. It still needs a decision. |
 
-**682/682 tests · 8/8 browser suites · 3 reproducible demos.** [Inspect the passing release pipeline](https://github.com/0xFarag/0xFarag/actions/runs/39477528355) · [Download the exact-commit verification receipt](https://github.com/0xFarag/0xFarag/releases/download/v1.5.0/verification.json).
+Recipients can verify the files offline for free with a separately confirmed public key. The signature covers file integrity. The reviewer assesses whether the evidence supports the conclusion.
 
-The A/B/C demos use owned loopback fixtures: a 403 with protected data is confirmed only with valid controls; scoped discovery leads to a narrow configuration finding; a selective fix proof retains `not_retested`. Changing one signed report byte is rejected by both verifiers.
+**[Verify a sample](https://authzledger.com/pruefen/)** · [Read the handover guide](AUTHZLEDGER.md) · [Review the 30-day pilot](https://authzledger.com/pilot/) · [Security review](https://authzledger.com/#security-review)
 
-[Installation](https://github.com/0xFarag/0xFarag/blob/v1.5.0/INSTALL.md) · [Versioned source](https://github.com/0xFarag/0xFarag/tree/v1.5.0) · [Source ZIP](https://github.com/0xFarag/0xFarag/releases/download/v1.5.0/authzledger-1.5.0-source.zip) · [Wheel](https://github.com/0xFarag/0xFarag/releases/download/v1.5.0/authzledger-1.5.0-py3-none-any.whl) · [Proof package with JSON/HTML/PDF](https://github.com/0xFarag/0xFarag/releases/download/v1.5.0/authzledger-1.5.0-proof.zip)
-
-The native checks cover documented predicates, not universal vulnerability coverage. Nmap/Nuclei adapters import supported results; they do not launch the scanners. [Read the exact supported scope and trust boundaries](https://github.com/0xFarag/0xFarag/blob/v1.5.0/docs/suite-1.5.0.md).
-
-Built on the unchanged [1.1.0 authorization foundation](https://github.com/0xFarag/0xFarag/releases/tag/v1.1.0). [Watch the historical 1.1.0 film](https://www.youtube.com/watch?v=vEaYxBpsLGw); it shows that earlier release.
-
-**AppSec teams and pentest consultancies:** [contact me on LinkedIn](https://www.linkedin.com/in/nasser-aldin-farag-974697412/) to discuss an authorized pilot and reproducible developer handover.
-
-Built by **Nasser Aldin Farag / 0xFarag**, Switzerland. Source-visible, with proprietary rights reserved. [Commercial licensing](AUTHZLEDGER_RIGHTS.md) · [Product scope](AUTHZLEDGER.md) · [Development direction](AUTHZLEDGER_DIRECTION.md).
+[Stable Workbench v1.5.0](https://github.com/0xFarag/0xFarag/releases/tag/v1.5.0) · [Team and recipient downloads](https://authzledger.com/downloads/) · [Commercial licensing](AUTHZLEDGER_RIGHTS.md)
 
 ## Selected engineering work
 

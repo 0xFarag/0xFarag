@@ -1,6 +1,26 @@
-# AuthzLedger — released 1.5.0 and validation priorities
+# AuthzLedger · Product direction
 
-**Discover → Assess → Prove → Retest → Handover**
+**A customer can check the signed files independently and see exactly which corrections were retested.**
+
+[Handover guide](AUTHZLEDGER.md) · [Verify a sample](https://authzledger.com/pruefen/) · [Pilot terms](https://authzledger.com/pilot/) · [Security review](https://authzledger.com/#security-review)
+
+## What a pilot must demonstrate
+
+Use an authorized engagement and synthetic material. Record the scope, the two named participants, the intended recipient, the package format and the exact software versions. The recipient must be able to make three decisions without the author’s help.
+
+1. **Evidence.** An observation without a valid control stays unconfirmed. The reviewer can trace each conclusion to the agreed scope and comparison.
+2. **Retest.** A verified correction is limited to the selected case. The recipient can identify which items still lack new evidence and assign a follow-up.
+3. **Integrity.** With the public key confirmed independently, the recipient can check the original offline, reject a changed test copy and document an unexpected key.
+
+Record the result, any exception, the person responsible and the next review date. Keep client evidence, signing keys and private notes out of this repository and out of support requests.
+
+## Product boundaries
+
+The handover workflow reads existing observations. It has no need to launch external tools or upload raw evidence. The public recipient check stays free. A signature ties the inventory to a key. The recipient evaluates the findings separately.
+
+Keep software release evidence, pilot acceptance and procurement decisions separate. Publish release numbers only alongside the corresponding tagged source and checksums. Treat contractual support, data processing terms and independent assurance as open items until documentation is available.
+
+## Workbench 1.5.0 · Release record
 
 AuthzLedger **1.5.0 was released on 20 October 2026** as one integrated local assessment suite on the 1.1.0 foundation.
 
@@ -15,15 +35,6 @@ AuthzLedger **1.5.0 was released on 20 October 2026** as one integrated local as
 Persistent engagement workspaces, explicit scope/RoE and budgets; bounded HTTP/TCP discovery; selected offline Nmap/Nuclei adapters; versioned control-bound checks; static approved playbooks; source-bound retests; offline surface deltas and a small reviewed knowledge pack; finite explicitly invoked schedules; frozen JSON/HTML/PDF and Ed25519-signed handover.
 
 Studio and CLI share the existing services and execution context. The full release includes the A/B/C work packages; they are not deferred 1.2/1.3/1.4 releases.
-
-## Next validation priorities
-
-1. Measure operator effort and handover quality in explicitly authorized pilot assessments.
-2. Obtain independent security and method review, retaining unsupported and inconclusive cases.
-3. Expand validated check coverage through control/oracle fixtures and per-domain comparison methodology.
-4. Validate demand before introducing hosted team operation, distributed agents or billing.
-
-The public fixtures establish specific reproducible behavior. Competitive superiority and production-wide coverage require separate evidence.
 
 ## Historical 1.0 release record
 
