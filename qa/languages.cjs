@@ -8,6 +8,7 @@ const {chromium} = require('playwright');
 
 async function main() {
   const root = path.resolve(__dirname, '../dist');
+  require('./handover.cjs').verify(root);
   const types = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png'};
   const server = http.createServer(async (req, res) => {
     try {
@@ -59,7 +60,32 @@ async function main() {
       assert.equal(await plain.locator('head link[hreflang]').count(), 6);
       assert.equal(await plain.locator('h1').innerText(), heading);
     }
+    const handover = require('../scripts/handover/editions.json');
+    for (const [lang, text] of Object.entries(handover)) {
+      await plain.goto(base + '/' + lang + '/');
+      assert.equal(await plain.locator('#security-review details').count(), 10);
+      assert((await plain.locator('#produkt-titel').textContent()).includes(text.title));
+      assert(await plain.locator('.al-annotation p').last().isVisible());
+    }
     await noJs.close();
+    await page.goto(base + '/en/');
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({width, height: 850});
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    for (const step of [0, 1, 2]) {
+      await page.locator('label[for="sample-' + step + '"]').click();
+      assert(await page.locator('.al-annotation p').nth(step).isVisible());
+    }
+    await page.locator('#az-language summary').click();
+    await page.locator('#az-language [data-az-lang="ar"]').click();
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+    assert((await page.locator('#produkt-titel').textContent()).includes(handover.ar.title));
+    await page.evaluate(() => { window.print = () => {}; });
+    await page.locator('#al-print').click();
+    assert.equal(await page.locator('.al-qa details[open]').count(), 10);
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    assert.equal(await page.locator('.al-qa details[open]').count(), 0);
     console.log('Verified localized direct routes, no-JS navigation, Arabic layout, in-place Workbench language changes and language preference.');
   } finally {
     if (browser) await browser.close();

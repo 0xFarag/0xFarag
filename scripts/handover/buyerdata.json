@@ -1,0 +1,212 @@
+{
+  "de": [
+    [
+      "Welche Daten verlassen unsere Umgebung?",
+      "Rohbelege können auf Ihrem Gerät bleiben. Sie teilen nur die freigegebene Fassung mit dem vereinbarten Empfänger. Website, Bestellung, Zahlung und Support sind separate Datenflüsse."
+    ],
+    [
+      "Wo werden Daten verarbeitet und durch wen?",
+      "Sie bestimmen den lokalen Speicherort und das Empfängerarchiv. Hosting, Supportstandorte, Unterauftragnehmer und Auslandsübermittlungen sind noch zu klären. Eine ausschliessliche Verarbeitung in der Schweiz ist nicht zugesichert."
+    ],
+    [
+      "Wie wird der Zugriff auf Mandate getrennt?",
+      "Der Pilot umfasst zwei benannte Nutzer und einen freigegebenen Arbeitsbereich für ein autorisiertes Mandat. Nachweise für technische Mandantentrennung, Rollenrechte, SSO und SCIM stehen aus."
+    ],
+    [
+      "Was belegt die Signatur?",
+      "Bestätigen Sie den öffentlichen Schlüssel über einen unabhängigen Kanal. Ed25519 schützt das Inventar, die Prüfsummen binden die aufgeführten Dateien daran. Die Signatur verschlüsselt nichts und bestätigt keine fachlichen Aussagen."
+    ],
+    [
+      "Was geschieht mit unseren Daten nach Vertragsende?",
+      "Sie verwalten lokale Belege, Exporte und Backups. Vereinbaren Sie Löschfristen vor dem Start. Anbieterseitige Fristen sind offen. Empfänger können archivierte Pakete weiterhin kostenlos und offline prüfen."
+    ],
+    [
+      "Was kann die Revision nachvollziehen?",
+      "Im Pilot dokumentiert ein datierter Empfangsvermerk die Übergabe. Empfänger prüfen die Dateien und den dokumentierten Retest-Umfang. Ein vollständiges Protokoll der Zugriffe und Rollenänderungen ist noch nicht nachgewiesen."
+    ],
+    [
+      "Welche Sicherheitsnachweise gibt es zur Software?",
+      "Halten Sie die genauen Versionen von Workbench und Prüfer im Pilot fest. Ein unabhängiger Prüfbericht zur Workbench, eine aktuelle Komponentenliste und verbindliche Fristen für Sicherheitsupdates stehen aus."
+    ],
+    [
+      "Was geschieht bei einem Vorfall oder Ausfall?",
+      "Bei Zweifeln an Schlüssel oder Paket stoppen Sie die Übergabe und informieren die Pilotleitung. Der Gründer schaltet den Zugang persönlich frei. Der Pilot enthält kein vertragliches SLA."
+    ],
+    [
+      "Gibt es einen Auftragsbearbeitungsvertrag (DPA)?",
+      "Ein Standardvertrag liegt noch nicht vor. Klären Sie Rollen, Weisungen, Schutzmassnahmen, Unterauftragnehmer und Löschung. Ist ein DPA erforderlich, beginnt die betroffene Verarbeitung erst nach Unterzeichnung."
+    ],
+    [
+      "Liegt ein SOC-2-Bericht vor?",
+      "Nein. Falls SOC 2 zwingend ist, pausieren Sie die Beschaffung. Für eine mögliche Ausnahme fehlen noch Teile der Nachweise zu Architektur, Schlüsseln, Unterauftragnehmern und unabhängiger Prüfung."
+    ]
+  ],
+  "en": [
+    [
+      "What data leaves our environment?",
+      "Raw evidence can stay on your device. You share only the approved snapshot with the agreed recipient. Website access, orders, payments and support are separate data flows."
+    ],
+    [
+      "Where is data processed and by whom?",
+      "You choose local storage and the recipient archive. Hosting, support locations, subprocessors and cross-border transfers still need confirmation. We cannot guarantee processing exclusively in Switzerland."
+    ],
+    [
+      "How is access separated across engagements?",
+      "The pilot covers two named users and an approved workspace for one authorised engagement. Technical tenant isolation, role controls, SSO and SCIM still require evidence."
+    ],
+    [
+      "What does the signature establish?",
+      "Confirm the public key through an independent channel. Ed25519 protects the inventory. Digests bind the listed files to it. The signature does not encrypt files or validate the findings."
+    ],
+    [
+      "What happens to our data when the contract ends?",
+      "You manage local evidence, exports and backups. Agree deletion dates before starting. Service retention periods remain open. Recipients can still verify archived packages offline for free."
+    ],
+    [
+      "What can auditors verify?",
+      "A dated receipt records the pilot handover. Recipients can check the files and review the documented retest scope. A complete log of access and role changes has yet to be demonstrated."
+    ],
+    [
+      "What software security evidence is available?",
+      "Record the exact Workbench and verifier versions in the pilot. An independent Workbench assessment report, a current component inventory and binding security update deadlines are still outstanding."
+    ],
+    [
+      "What happens during an incident or outage?",
+      "If a key or package is in doubt, pause the handover and notify the pilot lead. The founder activates access manually. The pilot has no contractual SLA."
+    ],
+    [
+      "Is a data processing agreement (DPA) available?",
+      "A standard DPA is not yet available. Agree roles, instructions, safeguards, subprocessors and deletion terms. If a DPA is required, sign it before starting the relevant processing."
+    ],
+    [
+      "Can you provide a SOC 2 report?",
+      "No. If SOC 2 is mandatory, pause procurement. Evidence for a possible exception is incomplete, including architecture, key procedures, subprocessor information and independent testing."
+    ]
+  ],
+  "fr": [
+    [
+      "Quelles données quittent notre environnement ?",
+      "Les preuves brutes peuvent rester sur votre appareil. Vous transmettez uniquement la version approuvée au destinataire convenu. Site web, commandes, paiements et assistance génèrent des flux de données distincts."
+    ],
+    [
+      "Où et par qui les données sont-elles traitées ?",
+      "Vous choisissez le stockage local et les archives du destinataire. Hébergement, lieux d’assistance, sous-traitants et transferts internationaux restent à préciser. Nous ne garantissons pas un traitement exclusivement en Suisse."
+    ],
+    [
+      "Comment les accès sont-ils séparés entre mandats ?",
+      "Le pilote couvre deux utilisateurs nommés et un espace de travail approuvé pour un mandat autorisé. Le cloisonnement technique entre clients, les droits par rôle, le SSO et SCIM restent à démontrer."
+    ],
+    [
+      "Que prouve la signature ?",
+      "Confirmez la clé publique par un canal indépendant. Ed25519 protège l’inventaire. Les empreintes le relient aux fichiers répertoriés. La signature ne chiffre pas les fichiers et ne valide pas les constats."
+    ],
+    [
+      "Que deviennent nos données à la fin du contrat ?",
+      "Vous gérez preuves locales, exports et sauvegardes. Convenez des dates de suppression avant le pilote. Les délais côté prestataire restent à préciser. Les destinataires peuvent toujours vérifier gratuitement les archives hors ligne."
+    ],
+    [
+      "Que peut vérifier l’auditeur ?",
+      "Un reçu daté documente la remise. Le destinataire vérifie les fichiers et consulte le périmètre du nouveau test. La disponibilité d’un journal complet des accès et changements de rôle reste à démontrer."
+    ],
+    [
+      "Quelles preuves de sécurité du logiciel sont disponibles ?",
+      "Consignez les versions exactes de la Workbench et du vérificateur. Le rapport indépendant sur la Workbench, l’inventaire à jour des composants et les délais contractuels de correction restent à fournir."
+    ],
+    [
+      "Que faire en cas d’incident ou d’interruption ?",
+      "En cas de doute sur une clé ou un dossier, suspendez la remise et prévenez le responsable du pilote. Le fondateur active personnellement les accès. Le pilote ne prévoit aucun SLA contractuel."
+    ],
+    [
+      "Un accord de traitement des données (DPA) est-il disponible ?",
+      "Aucun accord type n’est encore disponible. Définissez rôles, instructions, protections, sous-traitants et modalités de suppression. Si un DPA est nécessaire, attendez sa signature avant tout traitement concerné."
+    ],
+    [
+      "Disposez-vous d’un rapport SOC 2 ?",
+      "Non. Si SOC 2 est obligatoire, suspendez l’achat. Le dossier pour une éventuelle dérogation reste incomplet concernant l’architecture, la gestion des clés, les sous-traitants et les tests indépendants."
+    ]
+  ],
+  "it": [
+    [
+      "Quali dati lasciano il nostro ambiente?",
+      "Le prove originali possono restare sul dispositivo. Condividete solo la versione approvata con il destinatario concordato. Sito web, ordini, pagamenti e assistenza generano flussi di dati separati."
+    ],
+    [
+      "Dove e da chi vengono trattati i dati?",
+      "Scegliete l’archiviazione locale e l’archivio del destinatario. Hosting, sedi di assistenza, subfornitori e trasferimenti internazionali sono da confermare. Il trattamento esclusivamente in Svizzera non è garantito."
+    ],
+    [
+      "Come vengono separati gli accessi ai mandati?",
+      "Il progetto pilota comprende due utenti nominativi e uno spazio di lavoro approvato per un mandato autorizzato. La separazione tecnica tra clienti, i permessi per ruolo, SSO e SCIM restano da dimostrare."
+    ],
+    [
+      "Che cosa dimostra la firma?",
+      "Confermate la chiave pubblica tramite un canale indipendente. Ed25519 protegge l’inventario. Le impronte lo collegano ai file elencati. La firma non cifra i file e non convalida i risultati."
+    ],
+    [
+      "Che cosa succede ai dati alla scadenza del contratto?",
+      "Gestite voi le prove locali, le esportazioni e i backup. Concordate le scadenze di cancellazione prima dell’avvio. I termini del fornitore restano aperti. I destinatari possono ancora verificare gratuitamente i pacchetti archiviati offline."
+    ],
+    [
+      "Che cosa può verificare il revisore?",
+      "Una ricevuta datata documenta la consegna. Il destinatario verifica i file e consulta l’ambito del nuovo test. Un registro completo degli accessi e dei cambi di ruolo resta da dimostrare."
+    ],
+    [
+      "Quali riscontri sono disponibili sulla sicurezza del software?",
+      "Registrate le versioni esatte della Workbench e del verificatore. Mancano ancora un rapporto di verifica indipendente sulla Workbench, un elenco aggiornato dei componenti e scadenze vincolanti per gli aggiornamenti di sicurezza."
+    ],
+    [
+      "Come si gestiscono incidenti e interruzioni?",
+      "In caso di dubbi sulla chiave o sul pacchetto, sospendete la consegna e avvisate il responsabile del progetto pilota. Il fondatore attiva personalmente gli accessi. Il progetto pilota non include SLA contrattuali."
+    ],
+    [
+      "È disponibile un accordo sul trattamento dei dati (DPA)?",
+      "Un accordo standard non è ancora disponibile. Concordate ruoli, istruzioni, misure di protezione, subfornitori e cancellazione. Se è necessario un DPA, attendete la firma prima di iniziare il trattamento interessato."
+    ],
+    [
+      "È disponibile un rapporto SOC 2?",
+      "No. Se SOC 2 è obbligatorio, sospendete l’acquisto. Per un’eventuale deroga la documentazione su architettura, gestione delle chiavi, subfornitori e verifiche indipendenti è ancora incompleta."
+    ]
+  ],
+  "ar": [
+    [
+      "ما البيانات التي تغادر بيئتنا؟",
+      "يمكن إبقاء الأدلة الأصلية على جهازكم. ترسلون النسخة المعتمدة فقط إلى المستلم المتفق عليه. ولتصفح الموقع والطلبات والمدفوعات والدعم مسارات بيانات منفصلة."
+    ],
+    [
+      "أين تُعالَج البيانات ومن يعالجها؟",
+      "تختارون مكان التخزين المحلي وأرشيف المستلم. لا تزال تفاصيل الاستضافة ومواقع الدعم والمعالجين الفرعيين ونقل البيانات عبر الحدود قيد التحقق. لا نضمن حصر المعالجة في سويسرا."
+    ],
+    [
+      "كيف تُفصل صلاحيات الوصول بين المهام؟",
+      "تشمل التجربة مستخدمَين محددَين بالاسم ومساحة عمل معتمدة لمهمة واحدة مصرّح بها. لا تزال أدلة العزل التقني بين العملاء والصلاحيات حسب الدور ودعم SSO وSCIM مطلوبة."
+    ],
+    [
+      "ماذا يثبت التوقيع؟",
+      "تحققوا من المفتاح العام عبر قناة مستقلة. يحمي توقيع Ed25519 قائمة الملفات وتربط البصمات الرقمية الملفات المدرجة بها. لا يشفّر التوقيع الملفات ولا يثبت صحة النتائج."
+    ],
+    [
+      "ماذا يحدث لبياناتنا بعد انتهاء العقد؟",
+      "تديرون الأدلة المحلية والملفات المصدّرة والنسخ الاحتياطية. اتفقوا مسبقاً على مواعيد الحذف. لم تُحدّد مدد الاحتفاظ لدى المزوّد بعد. يظل التحقق من الحزم المؤرشفة مجانياً للمستلمين دون اتصال بالإنترنت."
+    ],
+    [
+      "ما الذي يمكن للمدقق مراجعته؟",
+      "يوثّق إيصال مؤرّخ التسليم أثناء التجربة. يمكن للمستلم التحقق من الملفات ومراجعة النطاق الموثّق لإعادة الاختبار. لم يثبت بعد توفّر سجل كامل لعمليات الوصول وتغييرات الأدوار."
+    ],
+    [
+      "ما الأدلة المتاحة على أمان البرمجيات؟",
+      "سجّلوا الإصدار الدقيق لكل من Workbench وأداة التحقق أثناء التجربة. لم يتوفر بعد تقرير تقييم مستقل لبرنامج Workbench أو قائمة محدّثة بالمكونات أو مواعيد ملزمة للتحديثات الأمنية."
+    ],
+    [
+      "ماذا نفعل عند وقوع حادث أو انقطاع الخدمة؟",
+      "عند الشك في المفتاح أو الحزمة، أوقفوا التسليم وأبلغوا مسؤول التجربة. يتولى المؤسس تفعيل الوصول يدوياً. لا تشمل التجربة اتفاقية تعاقدية لمستوى الخدمة (SLA)."
+    ],
+    [
+      "هل تتوفر اتفاقية لمعالجة البيانات (DPA)؟",
+      "لا يتوفر نموذج موحّد بعد. اتفقوا على الأدوار والتعليمات وتدابير الحماية والمعالجين الفرعيين وشروط الحذف. إذا كانت الاتفاقية مطلوبة، فلا تبدأ المعالجة المعنية قبل توقيعها."
+    ],
+    [
+      "هل يتوفر تقرير SOC 2؟",
+      "لا. إذا كان تقرير SOC 2 إلزامياً، فأوقفوا إجراءات الشراء. لا تزال وثائق البنية التقنية وإدارة المفاتيح والمعالجين الفرعيين والاختبارات المستقلة اللازمة لدراسة أي استثناء غير مكتملة."
+    ]
+  ]
+}
