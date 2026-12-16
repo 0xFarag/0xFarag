@@ -1,0 +1,877 @@
+{
+  "de": {
+    "eyebrow": "Pentest-Belege",
+    "lead": "Verknüpfen Sie Befunde mit den zugehörigen Kontrollfällen und übergeben Sie einen signierten Bericht. Ihr Kunde kann die Dateien kostenlos und offline prüfen. Rohdaten bleiben auf Ihrem Gerät.",
+    "sample": "Synthetischer Fall",
+    "caseTitle": "Kontozugriff",
+    "statement": "Kontoauszug",
+    "export": "Export",
+    "fixed": "Korrektur bestätigt",
+    "unseen": "Nicht erneut geprüft",
+    "before": "Vorher",
+    "after": "Retest",
+    "original": "Sowohl der Gast als auch der Kontoinhaber konnten den Kontoauszug lesen. Der Export wurde separat erfasst.",
+    "checked": "Nur der Kontoinhaber kann den Auszug jetzt lesen. Der Export lag ausserhalb des Retests und muss noch geprüft werden.",
+    "step": "Prüfschritt",
+    "control": "Kontrollfall",
+    "expected": "Nur der Kontoinhaber darf den Auszug lesen. Ein Gast darf dessen Inhalt nicht erhalten.",
+    "decision": "Prüfentscheid",
+    "formats": "Eingefrorener Stand",
+    "fee": "Kosten für Empfänger",
+    "case": "Fall",
+    "finding": "Befund",
+    "retest": "Retest",
+    "handover": "Übergabe",
+    "role": "Nur für autorisierte Mandate",
+    "scope": "Halten Sie die Quelle fest und vereinbaren Sie Prüfumfang und Regeln für das Mandat.",
+    "compare": "Dokumentieren Sie das erwartete und das tatsächliche Ergebnis sowie die Gegenprobe.",
+    "confirm": "Ein importierter Hinweis bleibt eine Beobachtung, bis ein gültiger Kontrollfall ihn belegt.",
+    "newtest": "Zeigen Sie, was sich geändert hat und welche Befunde vom Retest ausgenommen waren.",
+    "freeze": "Halten Sie denselben Stand in JSON, HTML und PDF fest. Signieren Sie das Inventar und bestätigen Sie den öffentlichen Schlüssel separat.",
+    "workflow": "Vom Prüfumfang zum signierten Bericht",
+    "procure": "Sicherheit und Einkauf",
+    "check": "Was kann der Empfänger prüfen?",
+    "trust": "Eine Signatur bindet das Inventar an einen Schlüssel. Prüfen Sie die Dateihashes, bestätigen Sie den Schlüssel unabhängig und beurteilen Sie die Befunde separat.",
+    "handbook": "Anleitung für Empfänger",
+    "proof": "Signiertes Muster prüfen",
+    "security": "Sicherheitsprüfung",
+    "plan": "30 Tage · 2 benannte Nutzer · 1 Mandat",
+    "price": "Preis exkl. MWST",
+    "terms": "Bei Bestellung von Team oder Consultancy innert 30 Tagen nach dokumentierter Pilotabnahme werden CHF 1’200 angerechnet.",
+    "faq": "Fragen aus Sicherheit und Einkauf",
+    "printTip": "Sicherheitsfragen zum Pilotmandat. Klären Sie diese Punkte mit Ihrem Sicherheitsteam, bevor Sie Belege weitergeben.",
+    "back": "Startseite",
+    "guide1": "Beziehen Sie das unveränderte Originalpaket vom autorisierten Absender.",
+    "guide2": "Prüfen Sie alle drei öffentlichen Schlüssel über einen zweiten vertrauenswürdigen Kanal. Das Muster verwendet nur Testschlüssel.",
+    "guide3": "Gleichen Sie die signierten Einträge mit dem Ergebnis ab. Prüfen Sie ursprüngliche Belege getrennt.",
+    "guide4": "Stoppen Sie bei einer abweichenden Datei oder bei Zweifeln am Schlüssel. Halten Sie fest, welche Fälle noch einen Retest benötigen.",
+    "local": "Lokale Verarbeitung",
+    "noSeat": "Keine Empfängerlizenz erforderlich",
+    "copyNote": "Dieses Beispiel zeigt den Prüfentscheid. Ein signiertes Paket prüfen Sie mit dem Empfängerprüfer.",
+    "pageNames": [
+      "Start",
+      "Protokoll",
+      "Produkt",
+      "Prüfen",
+      "Preise",
+      "Trust Center",
+      "Anleitung",
+      "Forschung",
+      "Unternehmen"
+    ],
+    "nav": [
+      "Menü",
+      "Sprache",
+      "Zum Inhalt",
+      "Referenzversion"
+    ],
+    "hero": [
+      "Pentest-Belege.",
+      "Prüfbar übergeben."
+    ],
+    "reference": "Advance ist eine lokale Referenz. Die Workbench hat einen eigenen Veröffentlichungsstand.",
+    "receipt": "Registrierungsquittung",
+    "proIntro": "Der Entwurf verbindet eine signierte Aussage mit einem Beleg und einer lokal ausgestellten Registrierungsquittung. Die fachliche Bewertung bleibt bei der prüfenden Person. Eine separate Signatur kennzeichnet die Freigabe. Im synthetischen Muster ist sie simuliert. Sie belegt keine reale Identität.",
+    "proSteps": [
+      "Eine Aussage benennt den Prüfumfang und ihren Ursprung. Eine gültige Signatur bindet sie an den verwendeten öffentlichen Schlüssel.",
+      "Die signierte Aussage bindet sich an die Prüfsumme der enthaltenen Belegbeschreibung. Die ursprünglichen Rohdaten werden damit nicht erneut geprüft.",
+      "Zwei Belege zeigen die Aufnahme von Aussage und Freigabe in dasselbe lokale Register. Dies bestätigt weder eine unabhängige Uhrzeit noch einen öffentlichen Transparenzdienst."
+    ],
+    "productIntro": "Die Workbench übernimmt Beobachtungen aus bereits vorhandenen Berichten. Sie startet keine Testwerkzeuge. Ein gültiger Kontrollfall und die menschliche Prüfung entscheiden, ob ein Befund bestätigt wird.",
+    "verifyIntro": "Prüfen Sie die signierte Aussage, die separate Freigabe und beide lokalen Inklusionsbelege direkt im Browser. Verwenden Sie das synthetische Muster oder ein kompatibles Advance-Paket. Kein Upload.",
+    "docsIntro": "Für Advance benötigen Sie packet.json und eine unabhängig bestätigte anchors.json. Laden Sie beide Dateien nur in einem freigegebenen Browser. Für ältere Workbench-Pakete verwenden Sie den passenden Empfängerprüfer.",
+    "sales": "Preise in CHF exkl. MWST. Sie erhalten eine Offerte per E-Mail und bezahlen per Banküberweisung. Der Gründer schaltet den Zugang persönlich frei. Kein Enterprise-Tarif verfügbar.",
+    "conditions": [
+      "Einmalig",
+      "Pro Jahr",
+      "Eine Person für interne Prüfungen.",
+      "Bis zu fünf Personen für interne Prüfungen.",
+      "Bis zu fünf Personen, einschliesslich autorisierter Kundenmandate.",
+      "Zwei Sitzungen zu je 90 Minuten und eine Ergebniswerkstatt.",
+      "Angebotsanfragen"
+    ],
+    "researchIntro": "Was belegt eine Korrektur? Die folgenden Gedankenexperimente verwenden ausschliesslich synthetische Fälle. Sie machen keine Aussage über Kundensysteme.",
+    "researchRows": [
+      "Eine Sperre für alle",
+      "Angenommen, auch der Kontoinhaber sieht seinen Auszug nicht mehr. Die Gegenprobe scheitert. Damit fehlt ein Beleg, dass die korrigierte Rollenregel funktioniert.",
+      "Ein ausgelassener Export",
+      "Der Kontoauszug wurde geprüft, der Export ausgelassen. Nur der Auszug kann abgenommen werden. Der letzte bekannte Status des Exports bleibt bestehen.",
+      "Eine nachträglich geänderte Datei",
+      "Ändert sich ein Byte der erfassten Datei, passt die Prüfsumme nicht mehr. Auch bei gültiger Signatur des Inventars muss die Freigabe stoppen."
+    ],
+    "securityReport": [
+      "Sicherheitsproblem melden",
+      "Vorgeschlagener Meldeweg. Betreff [Security], Produkt, Auswirkung, Zeitpunkt und Zeitzone auf Deutsch oder Englisch. Keine Testfreigabe. Senden Sie zunächst nur eine kurze Beschreibung und die betroffene Version. Keine privaten Schlüssel, Rohdaten oder Kundeninformationen. Einen geschützten Austausch vereinbaren wir separat."
+    ],
+    "identity": [
+      "Anbieter und Impressum",
+      "Gründer",
+      "Schweiz",
+      "Geschäftsanschrift",
+      "UID",
+      "Offen",
+      "Kontakt",
+      "Datenschutz",
+      "Rechte"
+    ],
+    "privacy": [
+      "Diese lokale Referenz verwendet keine Analyse- oder Werbedienste. Die Musterprüfung läuft im Browser. Bei lokaler Bereitstellung über HTTP kann der gewählte Server technische Zugriffsdaten protokollieren.",
+      "Wer per E-Mail Kontakt aufnimmt, übermittelt die eigene Adresse und den Inhalt an den Anbieter und beteiligte Maildienste. Zweck ist die Bearbeitung der Anfrage. Auskunft, Berichtigung und Löschung können Sie über die Kontaktadresse anfragen.",
+      "Die separate Infrastruktur-Funktion kann einen freigegebenen Domainnamen für eine DNS-A-Abfrage an Google Public DNS übermitteln. Diese Referenz löst keine solche Abfrage aus. Der separate Produktchat kann bei Versand die eingegebene Frage und einen kurzen Verlauf an xAI übertragen. Hier gibt es keinen Produktchat.",
+      "Die Angaben zur Geschäftsadresse, UID, Datenverarbeitung durch Dritte, Speicherfristen und internationalen Übermittlung sind vor Veröffentlichung zu vervollständigen. Dieser Entwurf gilt nur für die lokale Referenz.",
+      "Kommerzielle Rechte vorbehalten. Die Einsicht in Quelltext erteilt keine Nutzungslizenz. Für die jeweiligen Bestandteile gelten die zugehörigen Lizenztexte."
+    ],
+    "questions": [
+      [
+        "Welche Daten verlassen unsere Umgebung?",
+        "Rohbelege können auf Ihrem Gerät bleiben. Sie teilen nur die freigegebene Fassung mit dem vereinbarten Empfänger. Website, Bestellung, Zahlung und Support sind separate Datenflüsse."
+      ],
+      [
+        "Wo werden Daten verarbeitet und durch wen?",
+        "Sie bestimmen den lokalen Speicherort und das Empfängerarchiv. Hosting, Supportstandorte, Unterauftragnehmer und Auslandsübermittlungen sind noch zu klären. Eine ausschliessliche Verarbeitung in der Schweiz ist nicht zugesichert."
+      ],
+      [
+        "Wie wird der Zugriff auf Mandate getrennt?",
+        "Der Pilot umfasst zwei benannte Nutzer und einen freigegebenen Arbeitsbereich für ein autorisiertes Mandat. Nachweise für technische Mandantentrennung, Rollenrechte, SSO und SCIM stehen aus."
+      ],
+      [
+        "Was belegt die Signatur?",
+        "Bestätigen Sie den öffentlichen Schlüssel über einen unabhängigen Kanal. Ed25519 schützt das Inventar, die Prüfsummen binden die aufgeführten Dateien daran. Die Signatur verschlüsselt nichts und bestätigt keine fachlichen Aussagen."
+      ],
+      [
+        "Was geschieht mit unseren Daten nach Vertragsende?",
+        "Sie verwalten lokale Belege, Exporte und Backups. Vereinbaren Sie Löschfristen vor dem Start. Anbieterseitige Fristen sind offen. Empfänger können archivierte Pakete weiterhin kostenlos und offline prüfen."
+      ],
+      [
+        "Was kann die Revision nachvollziehen?",
+        "Im Pilot dokumentiert ein datierter Empfangsvermerk die Übergabe. Empfänger prüfen die Dateien und den dokumentierten Retest-Umfang. Ein vollständiges Protokoll der Zugriffe und Rollenänderungen ist noch nicht nachgewiesen."
+      ],
+      [
+        "Welche Sicherheitsnachweise gibt es zur Software?",
+        "Halten Sie die genauen Versionen von Workbench und Prüfer im Pilot fest. Ein unabhängiger Prüfbericht zur Workbench, eine aktuelle Komponentenliste und verbindliche Fristen für Sicherheitsupdates stehen aus."
+      ],
+      [
+        "Was geschieht bei einem Vorfall oder Ausfall?",
+        "Bei Zweifeln an Schlüssel oder Paket stoppen Sie die Übergabe und informieren die Pilotleitung. Der Gründer schaltet den Zugang persönlich frei. Der Pilot enthält kein vertragliches SLA."
+      ],
+      [
+        "Gibt es einen Auftragsbearbeitungsvertrag (DPA)?",
+        "Ein Standardvertrag liegt noch nicht vor. Klären Sie Rollen, Weisungen, Schutzmassnahmen, Unterauftragnehmer und Löschung. Ist ein DPA erforderlich, beginnt die betroffene Verarbeitung erst nach Unterzeichnung."
+      ],
+      [
+        "Liegt ein SOC-2-Bericht vor?",
+        "Nein. Falls SOC 2 zwingend ist, pausieren Sie die Beschaffung. Für eine mögliche Ausnahme fehlen noch Teile der Nachweise zu Architektur, Schlüsseln, Unterauftragnehmern und unabhängiger Prüfung."
+      ]
+    ],
+    "legal": [
+      "Zürich",
+      "Vertragspartei, Handelsregister und MWST-Nummer",
+      "Verantwortlich für Produktinhalte"
+    ],
+    "cli": [
+      "Lokale Prüfung mit Node.js",
+      "Die mitgelieferten Testschlüssel dienen nur der Demonstration. Das Beispiel prüft die registrierten Aussagen. Es bestätigt weder eine reale Identität noch die ursprünglichen Rohbelege."
+    ],
+    "noScript": "Die Browserprüfung benötigt JavaScript. Die Anleitung beschreibt die lokale Prüfung mit Node.js."
+  },
+  "en": {
+    "eyebrow": "Pentest evidence",
+    "lead": "Connect findings to their controls and deliver a signed report. Your client can verify the files offline for free. Raw evidence stays on your device.",
+    "sample": "Synthetic case",
+    "caseTitle": "Account access",
+    "statement": "Statement",
+    "export": "Export",
+    "fixed": "Fix verified",
+    "unseen": "Not retested",
+    "before": "Before",
+    "after": "Retest",
+    "original": "Both the guest and the account owner could read the statement. The export was recorded separately.",
+    "checked": "Only the owner can read the statement now. The export was outside the retest and still needs review.",
+    "step": "Review stage",
+    "control": "Control",
+    "expected": "Only the account owner may read the statement. A guest must not receive its contents.",
+    "decision": "Review decision",
+    "formats": "Frozen snapshot",
+    "fee": "Recipient fee",
+    "case": "Case",
+    "finding": "Finding",
+    "retest": "Retest",
+    "handover": "Handover",
+    "role": "Authorised engagements only",
+    "scope": "Keep the source and agree the scope and rules of engagement.",
+    "compare": "Record what should happen, what happened and the comparison case.",
+    "confirm": "An import remains an observation until supported by a valid control.",
+    "newtest": "Show what changed and which findings were left out.",
+    "freeze": "Freeze JSON, HTML and PDF together. Sign the inventory and confirm the public key separately.",
+    "workflow": "From scope to signed report",
+    "procure": "Security and procurement",
+    "check": "What can the recipient verify?",
+    "trust": "A signature binds the inventory to a key. Check the file hashes, confirm the key independently and review the findings separately.",
+    "handbook": "Recipient guide",
+    "proof": "Try the signed sample",
+    "security": "Security review",
+    "plan": "30 days · 2 named users · 1 engagement",
+    "price": "Price excluding VAT",
+    "terms": "CHF 1,200 credit towards Team or Consultancy if ordered within 30 days of documented pilot acceptance.",
+    "faq": "Questions from security and procurement",
+    "printTip": "Security questions for the pilot. Review with your security team before sharing any evidence.",
+    "back": "Home",
+    "guide1": "Get the original, unchanged package from the authorised sender.",
+    "guide2": "Confirm all three public keys over another trusted channel. The sample uses test keys only.",
+    "guide3": "Compare the signed records with the result. Review the original evidence separately.",
+    "guide4": "Stop if a file differs or the key is uncertain. Record which cases still need a retest.",
+    "local": "Local processing",
+    "noSeat": "No recipient licence required",
+    "copyNote": "A demo of the decision. Use the verifier to check a signed package.",
+    "pageNames": [
+      "Home",
+      "Protocol",
+      "Product",
+      "Verify",
+      "Pricing",
+      "Trust centre",
+      "Docs",
+      "Research",
+      "Company"
+    ],
+    "nav": [
+      "Menu",
+      "Language",
+      "Skip to content",
+      "Reference build"
+    ],
+    "hero": [
+      "Pentest evidence.",
+      "Ready to verify."
+    ],
+    "reference": "Advance is a local reference build. The Workbench has a separate release cycle.",
+    "receipt": "Registration receipt",
+    "proIntro": "The draft links a signed statement to evidence and a locally issued registration receipt. A human reviewer remains responsible for the assessment. A separate signature marks approval. The sample simulates this step and establishes no real identity.",
+    "proSteps": [
+      "A statement identifies its scope and origin. A valid signature binds it to the public key used for verification.",
+      "The signed statement binds the digest of the enclosed evidence record. This does not recheck the underlying raw data.",
+      "Two proofs show that the statement and approval are in the same local register. They do not establish an independent time or a public transparency service."
+    ],
+    "productIntro": "The Workbench imports observations from existing reports. It does not launch testing tools. Confirmation requires a valid control and human review.",
+    "verifyIntro": "Verify the signed statement, separate approval and both local inclusion proofs in your browser. Use the synthetic sample or a compatible Advance package. No upload.",
+    "docsIntro": "For Advance, use packet.json and an independently authenticated anchors.json. Open both files in an approved browser. For older Workbench packages, use the matching recipient verifier.",
+    "sales": "Prices in CHF excluding VAT. Receive a quote by email and pay by bank transfer. The founder activates access manually. No Enterprise plan is available.",
+    "conditions": [
+      "One time",
+      "Per year",
+      "One author for internal assessments.",
+      "Up to five authors for internal assessments.",
+      "Up to five authors, including authorised client engagements.",
+      "Two 90-minute sessions and a results workshop.",
+      "Quote requests"
+    ],
+    "researchIntro": "What supports a verified fix? These thought experiments use synthetic cases only. They make no claims about customer systems.",
+    "researchRows": [
+      "Blocking everyone",
+      "Suppose the account owner can no longer read the statement either. The positive control fails. Evidence that the revised access rule works is missing.",
+      "A skipped export",
+      "The reviewer checked the statement and skipped the export. Only the statement is ready for acceptance. The export retains its last known status.",
+      "A file changed after signing",
+      "If one byte of the recorded file changes, its digest no longer matches. Hold acceptance even if the inventory signature remains valid."
+    ],
+    "securityReport": [
+      "Report a security issue",
+      "Proposed reporting channel. Use the subject [Security] with product, impact, time and time zone in English or German. This does not authorise testing. Send only a brief description and the affected version first. Exclude private keys, raw evidence and client information. We will agree a secure channel separately."
+    ],
+    "identity": [
+      "Provider and legal notice",
+      "Founder",
+      "Switzerland",
+      "Business address",
+      "Swiss business ID (UID)",
+      "Pending confirmation",
+      "Contact",
+      "Privacy notice",
+      "Rights"
+    ],
+    "privacy": [
+      "This local reference uses no analytics or advertising services. The sample check runs in your browser. A local HTTP server may log technical access data.",
+      "When you contact us by email, your address and message go to the provider and participating mail services to handle the request. Use the contact address to request access, correction or deletion.",
+      "A separate infrastructure feature can send an authorised domain name to Google Public DNS for an A record lookup. This reference does not issue such requests. When used, a separate product chat can send your question and a short history to xAI. This reference has no product chat.",
+      "The business address, Swiss business ID, third-party processing, retention and international transfers require confirmation before publication. This draft covers the local reference only.",
+      "Commercial rights reserved. Viewing source code does not grant a licence. Each component is governed by its applicable licence terms."
+    ],
+    "questions": [
+      [
+        "What data leaves our environment?",
+        "Raw evidence can stay on your device. You share only the approved snapshot with the agreed recipient. Website access, orders, payments and support are separate data flows."
+      ],
+      [
+        "Where is data processed and by whom?",
+        "You choose local storage and the recipient archive. Hosting, support locations, subprocessors and cross-border transfers still need confirmation. We cannot guarantee processing exclusively in Switzerland."
+      ],
+      [
+        "How is access separated across engagements?",
+        "The pilot covers two named users and an approved workspace for one authorised engagement. Technical tenant isolation, role controls, SSO and SCIM still require evidence."
+      ],
+      [
+        "What does the signature establish?",
+        "Confirm the public key through an independent channel. Ed25519 protects the inventory. Digests bind the listed files to it. The signature does not encrypt files or validate the findings."
+      ],
+      [
+        "What happens to our data when the contract ends?",
+        "You manage local evidence, exports and backups. Agree deletion dates before starting. Service retention periods remain open. Recipients can still verify archived packages offline for free."
+      ],
+      [
+        "What can auditors verify?",
+        "A dated receipt records the pilot handover. Recipients can check the files and review the documented retest scope. A complete log of access and role changes has yet to be demonstrated."
+      ],
+      [
+        "What software security evidence is available?",
+        "Record the exact Workbench and verifier versions in the pilot. An independent Workbench assessment report, a current component inventory and binding security update deadlines are still outstanding."
+      ],
+      [
+        "What happens during an incident or outage?",
+        "If a key or package is in doubt, pause the handover and notify the pilot lead. The founder activates access manually. The pilot has no contractual SLA."
+      ],
+      [
+        "Is a data processing agreement (DPA) available?",
+        "A standard DPA is not yet available. Agree roles, instructions, safeguards, subprocessors and deletion terms. If a DPA is required, sign it before starting the relevant processing."
+      ],
+      [
+        "Can you provide a SOC 2 report?",
+        "No. If SOC 2 is mandatory, pause procurement. Evidence for a possible exception is incomplete, including architecture, key procedures, subprocessor information and independent testing."
+      ]
+    ],
+    "legal": [
+      "Zurich",
+      "Contracting party, commercial registration and VAT number",
+      "Product content maintained by"
+    ],
+    "cli": [
+      "Local verification with Node.js",
+      "The included test keys are for demonstration only. The example checks registered statements. It does not verify a real identity or the original raw evidence."
+    ],
+    "noScript": "Browser verification requires JavaScript. See the recipient guide for local verification with Node.js."
+  },
+  "fr": {
+    "eyebrow": "Preuves de test d’intrusion",
+    "lead": "Reliez chaque constat à ses contrôles et remettez un rapport signé. Votre client peut vérifier les fichiers hors ligne, sans frais. Les preuves brutes restent sur votre appareil.",
+    "sample": "Cas fictif",
+    "caseTitle": "Accès au compte",
+    "statement": "Relevé",
+    "export": "Export",
+    "fixed": "Correction vérifiée",
+    "unseen": "Non retesté",
+    "before": "Avant",
+    "after": "Nouveau test",
+    "original": "L’invité et le titulaire du compte pouvaient tous deux lire le relevé. L’export a été consigné séparément.",
+    "checked": "Seul le titulaire du compte peut désormais lire le relevé. L’export était hors du périmètre du nouveau test et reste à vérifier.",
+    "step": "Étape de vérification",
+    "control": "Contrôle",
+    "expected": "Seul le titulaire du compte peut lire le relevé. Un invité ne doit pas en recevoir le contenu.",
+    "decision": "Décision de vérification",
+    "formats": "Version figée",
+    "fee": "Coût pour le destinataire",
+    "case": "Dossier",
+    "finding": "Constat",
+    "retest": "Nouveau test",
+    "handover": "Remise",
+    "role": "Uniquement pour les mandats autorisés",
+    "scope": "Conservez la source et convenez du périmètre et des règles du mandat.",
+    "compare": "Consignez le résultat attendu, le résultat observé et le cas de comparaison.",
+    "confirm": "Un élément importé reste une observation tant qu’un contrôle valide ne l’étaye pas.",
+    "newtest": "Indiquez ce qui a changé et les constats exclus du nouveau test.",
+    "freeze": "Figez ensemble les versions JSON, HTML et PDF. Signez l’inventaire et confirmez la clé publique séparément.",
+    "workflow": "Du périmètre au rapport signé",
+    "procure": "Sécurité et achats",
+    "check": "Que peut vérifier le destinataire ?",
+    "trust": "La signature lie l’inventaire à une clé. Vérifiez les empreintes des fichiers, confirmez la clé par un canal indépendant et examinez les constats séparément.",
+    "handbook": "Guide du destinataire",
+    "proof": "Vérifier l’exemple signé",
+    "security": "Évaluation de sécurité",
+    "plan": "30 jours · 2 utilisateurs nommément désignés · 1 mandat",
+    "price": "Prix hors TVA",
+    "terms": "Un montant de CHF 1’200 est déduit de toute commande Team ou Consultancy passée dans les 30 jours suivant l’acceptation documentée du pilote.",
+    "faq": "Questions des équipes sécurité et achats",
+    "printTip": "Questions de sécurité sur le pilote. Examinez ces points avec votre équipe de sécurité avant de transmettre des preuves.",
+    "back": "Accueil",
+    "guide1": "Demandez le dossier original intact à l’expéditeur autorisé.",
+    "guide2": "Confirmez les trois clés publiques par un autre canal de confiance. L’exemple utilise uniquement des clés de test.",
+    "guide3": "Comparez les données signées au résultat. Examinez les preuves d’origine séparément.",
+    "guide4": "Arrêtez la vérification si un fichier diffère ou si la clé est incertaine. Notez les cas qui nécessitent encore un test.",
+    "local": "Traitement local",
+    "noSeat": "Aucune licence requise pour le destinataire",
+    "copyNote": "Cet exemple illustre la décision de vérification. Utilisez le vérificateur pour contrôler un dossier signé.",
+    "pageNames": [
+      "Accueil",
+      "Protocole",
+      "Produit",
+      "Vérifier",
+      "Tarifs",
+      "Confiance",
+      "Guide",
+      "Recherche",
+      "Entreprise"
+    ],
+    "nav": [
+      "Menu",
+      "Langue",
+      "Aller au contenu",
+      "Version de référence"
+    ],
+    "hero": [
+      "Preuves de pentest.",
+      "À vous de vérifier."
+    ],
+    "reference": "Advance est une version de référence locale. La Workbench suit son propre cycle de publication.",
+    "receipt": "Reçu d’enregistrement",
+    "proIntro": "Le projet relie une déclaration signée à une preuve et à un reçu d’enregistrement local. Une personne reste responsable de l’évaluation. Une signature distincte marque la validation. L’exemple simule cette étape et ne prouve aucune identité réelle.",
+    "proSteps": [
+      "La déclaration précise son périmètre et son origine. Une signature valide la lie à la clé publique utilisée pour la vérification.",
+      "La déclaration signée inclut l’empreinte de la fiche de preuve fournie. Les données brutes d’origine ne sont pas réexaminées.",
+      "Deux preuves montrent l’inclusion de la déclaration et de sa validation dans le même registre local. Elles ne garantissent ni une date indépendante ni un service public de transparence."
+    ],
+    "productIntro": "La Workbench importe les observations de rapports existants sans lancer d’outil de test. La confirmation d’un constat exige un contrôle valide et une validation humaine.",
+    "verifyIntro": "Vérifiez la déclaration signée, la validation distincte et les deux preuves locales d’inclusion dans votre navigateur. Utilisez l’exemple fictif ou un dossier Advance compatible, sans téléversement.",
+    "docsIntro": "Pour Advance, utilisez packet.json et un fichier anchors.json authentifié séparément. Ouvrez les deux fichiers dans un navigateur approuvé. Pour les anciens dossiers Workbench, utilisez le vérificateur correspondant.",
+    "sales": "Prix en CHF hors TVA. Vous recevez une offre par courriel et payez par virement bancaire. Le fondateur active personnellement l’accès. Aucune offre Enterprise disponible.",
+    "conditions": [
+      "Une fois",
+      "Par an",
+      "Une personne pour les évaluations internes.",
+      "Jusqu’à cinq personnes pour les évaluations internes.",
+      "Jusqu’à cinq personnes, mandats clients autorisés inclus.",
+      "Deux séances de 90 minutes et un atelier de restitution.",
+      "Demandes d’offre"
+    ],
+    "researchIntro": "Comment valider une correction ? Ces expériences de pensée reposent sur des cas fictifs. Elles ne tirent aucune conclusion sur les systèmes des clients.",
+    "researchRows": [
+      "Un blocage général",
+      "Supposons que le titulaire ne puisse plus lire son relevé non plus. Le contrôle positif échoue. Rien ne démontre que la règle corrigée fonctionne.",
+      "Un export omis",
+      "Le contrôle porte sur le relevé et exclut l’export. Seul le relevé peut être accepté. L’export conserve son dernier statut connu.",
+      "Un fichier modifié après la signature",
+      "Si un octet du fichier enregistré change, son empreinte ne correspond plus. Suspendez l’acceptation même si la signature de l’inventaire reste valide."
+    ],
+    "securityReport": [
+      "Signaler un problème de sécurité",
+      "Canal de signalement proposé. Indiquez [Security] en objet, le produit, l’impact, l’heure et le fuseau horaire en anglais ou en allemand. Aucune autorisation de test. Envoyez d’abord une brève description et la version concernée. Excluez les clés privées, les preuves brutes et les données des clients. Nous conviendrons séparément d’un canal sécurisé."
+    ],
+    "identity": [
+      "Éditeur et mentions légales",
+      "Fondateur",
+      "Suisse",
+      "Adresse professionnelle",
+      "Numéro IDE",
+      "À confirmer",
+      "Contact",
+      "Protection des données",
+      "Droits"
+    ],
+    "privacy": [
+      "Cette version locale n’utilise aucun service d’analyse ou de publicité. La vérification de l’exemple se fait dans le navigateur. Un serveur HTTP local peut journaliser les données techniques d’accès.",
+      "Si vous écrivez par courriel, votre adresse et votre message sont transmis au fournisseur et aux services de messagerie concernés pour traiter votre demande. Vous pouvez demander accès, correction ou suppression à l’adresse de contact.",
+      "Une fonction d’infrastructure distincte peut transmettre un nom de domaine autorisé à Google Public DNS pour une requête de type A. Cette version n’effectue pas ces requêtes. Le service de discussion distinct peut transmettre votre question et un court historique à xAI lors de l’envoi. Cette version ne comporte pas ce service.",
+      "L’adresse professionnelle, le numéro IDE, les traitements par des tiers, les délais de conservation et les transferts internationaux restent à confirmer avant publication. Ce projet concerne uniquement la version locale.",
+      "Droits commerciaux réservés. Consulter le code source n’accorde aucune licence. Chaque composant est soumis aux conditions de sa propre licence."
+    ],
+    "questions": [
+      [
+        "Quelles données quittent notre environnement ?",
+        "Les preuves brutes peuvent rester sur votre appareil. Vous transmettez uniquement la version approuvée au destinataire convenu. Site web, commandes, paiements et assistance génèrent des flux de données distincts."
+      ],
+      [
+        "Où et par qui les données sont-elles traitées ?",
+        "Vous choisissez le stockage local et les archives du destinataire. Hébergement, lieux d’assistance, sous-traitants et transferts internationaux restent à préciser. Nous ne garantissons pas un traitement exclusivement en Suisse."
+      ],
+      [
+        "Comment les accès sont-ils séparés entre mandats ?",
+        "Le pilote couvre deux utilisateurs nommés et un espace de travail approuvé pour un mandat autorisé. Le cloisonnement technique entre clients, les droits par rôle, le SSO et SCIM restent à démontrer."
+      ],
+      [
+        "Que prouve la signature ?",
+        "Confirmez la clé publique par un canal indépendant. Ed25519 protège l’inventaire. Les empreintes le relient aux fichiers répertoriés. La signature ne chiffre pas les fichiers et ne valide pas les constats."
+      ],
+      [
+        "Que deviennent nos données à la fin du contrat ?",
+        "Vous gérez preuves locales, exports et sauvegardes. Convenez des dates de suppression avant le pilote. Les délais côté prestataire restent à préciser. Les destinataires peuvent toujours vérifier gratuitement les archives hors ligne."
+      ],
+      [
+        "Que peut vérifier l’auditeur ?",
+        "Un reçu daté documente la remise. Le destinataire vérifie les fichiers et consulte le périmètre du nouveau test. La disponibilité d’un journal complet des accès et changements de rôle reste à démontrer."
+      ],
+      [
+        "Quelles preuves de sécurité du logiciel sont disponibles ?",
+        "Consignez les versions exactes de la Workbench et du vérificateur. Le rapport indépendant sur la Workbench, l’inventaire à jour des composants et les délais contractuels de correction restent à fournir."
+      ],
+      [
+        "Que faire en cas d’incident ou d’interruption ?",
+        "En cas de doute sur une clé ou un dossier, suspendez la remise et prévenez le responsable du pilote. Le fondateur active personnellement les accès. Le pilote ne prévoit aucun SLA contractuel."
+      ],
+      [
+        "Un accord de traitement des données (DPA) est-il disponible ?",
+        "Aucun accord type n’est encore disponible. Définissez rôles, instructions, protections, sous-traitants et modalités de suppression. Si un DPA est nécessaire, attendez sa signature avant tout traitement concerné."
+      ],
+      [
+        "Disposez-vous d’un rapport SOC 2 ?",
+        "Non. Si SOC 2 est obligatoire, suspendez l’achat. Le dossier pour une éventuelle dérogation reste incomplet concernant l’architecture, la gestion des clés, les sous-traitants et les tests indépendants."
+      ]
+    ],
+    "legal": [
+      "Zurich",
+      "Partie contractante, registre du commerce et numéro de TVA",
+      "Responsable du contenu produit"
+    ],
+    "cli": [
+      "Vérification locale avec Node.js",
+      "Les clés de test fournies servent uniquement à la démonstration. L’exemple vérifie les déclarations enregistrées. Il ne confirme ni l’identité réelle ni les preuves brutes d’origine."
+    ],
+    "noScript": "Le vérificateur du navigateur nécessite JavaScript. Le guide explique comment vérifier le dossier en local avec Node.js."
+  },
+  "it": {
+    "eyebrow": "Prove dei test di penetrazione",
+    "lead": "Collegate i risultati ai relativi controlli e consegnate un rapporto firmato. Il cliente può verificare gratuitamente i file offline. Le prove originali rimangono sul vostro dispositivo.",
+    "sample": "Caso simulato",
+    "caseTitle": "Accesso al conto",
+    "statement": "Estratto conto",
+    "export": "Esportazione",
+    "fixed": "Correzione verificata",
+    "unseen": "Test non ripetuto",
+    "before": "Prima",
+    "after": "Nuovo test",
+    "original": "Sia l’ospite sia il titolare del conto potevano leggere l’estratto conto. L’esportazione è stata registrata separatamente.",
+    "checked": "Ora solo il titolare può leggere l’estratto conto. L’esportazione era esclusa dal nuovo test e resta da verificare.",
+    "step": "Fase della verifica",
+    "control": "Controllo",
+    "expected": "Solo il titolare del conto può leggere l’estratto conto. Un ospite non deve riceverne il contenuto.",
+    "decision": "Esito della verifica",
+    "formats": "Versione fissata",
+    "fee": "Costo per il destinatario",
+    "case": "Caso",
+    "finding": "Risultato",
+    "retest": "Nuovo test",
+    "handover": "Consegna",
+    "role": "Solo per mandati autorizzati",
+    "scope": "Conservate la fonte e concordate l’ambito e le regole del mandato.",
+    "compare": "Registrate il risultato atteso, quello osservato e il caso di confronto.",
+    "confirm": "Un elemento importato resta un’osservazione finché un controllo valido non lo conferma.",
+    "newtest": "Indicate cosa è cambiato e quali risultati sono stati esclusi dal nuovo test.",
+    "freeze": "Fissate insieme le versioni JSON, HTML e PDF. Firmate l’inventario e confermate separatamente la chiave pubblica.",
+    "workflow": "Dall’ambito del test al rapporto firmato",
+    "procure": "Sicurezza e acquisti",
+    "check": "Che cosa può verificare il destinatario?",
+    "trust": "La firma associa l’inventario a una chiave. Verificate le impronte dei file, confermate la chiave tramite un canale indipendente e valutate i risultati separatamente.",
+    "handbook": "Guida per il destinatario",
+    "proof": "Verificare l’esempio firmato",
+    "security": "Valutazione della sicurezza",
+    "plan": "30 giorni · 2 utenti nominativi · 1 mandato",
+    "price": "Prezzo IVA esclusa",
+    "terms": "Se ordinate Team o Consultancy entro 30 giorni dall’accettazione documentata del progetto pilota, ricevete un accredito di CHF 1’200.",
+    "faq": "Domande dei responsabili della sicurezza e degli acquisti",
+    "printTip": "Domande sulla sicurezza del progetto pilota. Esaminate questi punti con il vostro team di sicurezza prima di condividere le prove.",
+    "back": "Pagina iniziale",
+    "guide1": "Richiedete il pacchetto originale e inalterato al mittente autorizzato.",
+    "guide2": "Confermate tutte e tre le chiavi pubbliche tramite un altro canale affidabile. L’esempio usa solo chiavi di prova.",
+    "guide3": "Confrontate i dati firmati con il risultato. Esaminate separatamente le prove originali.",
+    "guide4": "Interrompete la verifica se un file non corrisponde o se avete dubbi sulla chiave. Annotate i casi per cui occorre ripetere il test.",
+    "local": "Elaborazione locale",
+    "noSeat": "Nessuna licenza richiesta per il destinatario",
+    "copyNote": "L’esempio illustra la decisione da prendere. Per controllare un pacchetto firmato usate il verificatore.",
+    "pageNames": [
+      "Inizio",
+      "Protocollo",
+      "Prodotto",
+      "Verifica",
+      "Prezzi",
+      "Fiducia",
+      "Guida",
+      "Ricerca",
+      "Azienda"
+    ],
+    "nav": [
+      "Menu",
+      "Lingua",
+      "Vai al contenuto",
+      "Versione di riferimento"
+    ],
+    "hero": [
+      "Prove di pentest.",
+      "Pronte per la verifica."
+    ],
+    "reference": "Advance è una versione di riferimento locale. La Workbench segue un ciclo di rilascio distinto.",
+    "receipt": "Ricevuta di registrazione",
+    "proIntro": "La bozza collega una dichiarazione firmata a una prova e a una ricevuta di registrazione locale. La valutazione resta affidata a una persona. Una firma separata indica l’approvazione. L’esempio simula questo passaggio e non prova alcuna identità reale.",
+    "proSteps": [
+      "La dichiarazione specifica ambito e origine. Una firma valida la collega alla chiave pubblica usata per la verifica.",
+      "La dichiarazione firmata include l’impronta della scheda di prova allegata. I dati originali non vengono ricontrollati.",
+      "Due prove dimostrano che la dichiarazione e l’approvazione sono incluse nello stesso registro locale. Non attestano un’ora indipendente né un servizio pubblico di trasparenza."
+    ],
+    "productIntro": "La Workbench importa osservazioni da rapporti esistenti senza avviare strumenti di test. La conferma di un risultato richiede un controllo valido e una revisione umana.",
+    "verifyIntro": "Verificate la dichiarazione firmata, l’approvazione separata ed entrambe le prove di inclusione locali nel browser. Utilizzate l’esempio simulato o un pacchetto Advance compatibile. Nessun caricamento.",
+    "docsIntro": "Per Advance usate packet.json e un file anchors.json autenticato separatamente. Aprite entrambi i file in un browser approvato. Per i pacchetti Workbench precedenti usate il verificatore compatibile.",
+    "sales": "Prezzi in CHF IVA esclusa. Ricevete un’offerta via e-mail e pagate con bonifico bancario. Il fondatore attiva personalmente l’accesso. Nessun piano Enterprise disponibile.",
+    "conditions": [
+      "Una tantum",
+      "All’anno",
+      "Una persona per le verifiche interne.",
+      "Fino a cinque persone per le verifiche interne.",
+      "Fino a cinque persone, inclusi i mandati autorizzati dei clienti.",
+      "Due sessioni di 90 minuti e un workshop sui risultati.",
+      "Richieste di offerta"
+    ],
+    "researchIntro": "Come si dimostra una correzione? Questi esempi ipotetici usano solo casi simulati e non esprimono giudizi sui sistemi dei clienti.",
+    "researchRows": [
+      "Un blocco per tutti",
+      "Supponiamo che nemmeno il titolare possa più leggere l’estratto conto. Il controllo positivo fallisce. Manca una prova che la regola corretta funzioni.",
+      "Un’esportazione esclusa",
+      "La verifica comprende l’estratto conto ed esclude l’esportazione. Si può accettare solo l’estratto conto. L’esportazione conserva l’ultimo stato noto.",
+      "Un file modificato dopo la firma",
+      "Se cambia un byte del file registrato, l’impronta non corrisponde più. Sospendete l’accettazione anche se la firma dell’inventario resta valida."
+    ],
+    "securityReport": [
+      "Segnalare un problema di sicurezza",
+      "Canale di segnalazione proposto. Usate [Security] come oggetto e indicate prodotto, impatto, orario e fuso orario in inglese o tedesco. Non autorizza alcun test. Inviate inizialmente solo una breve descrizione e la versione interessata. Escludete chiavi private, prove originali e dati dei clienti. Concorderemo separatamente un canale sicuro."
+    ],
+    "identity": [
+      "Fornitore e note legali",
+      "Fondatore",
+      "Svizzera",
+      "Indirizzo commerciale",
+      "Numero IDI",
+      "Da confermare",
+      "Contatto",
+      "Protezione dei dati",
+      "Diritti"
+    ],
+    "privacy": [
+      "Questa versione locale non usa servizi di analisi o pubblicità. La verifica dell’esempio avviene nel browser. Il server HTTP locale può registrare dati tecnici di accesso.",
+      "Se scrivete via e-mail, l’indirizzo e il messaggio vengono trasmessi al fornitore e ai servizi di posta coinvolti per gestire la richiesta. Potete chiedere accesso, rettifica o cancellazione all’indirizzo di contatto.",
+      "Una funzione infrastrutturale separata può inviare un dominio autorizzato a Google Public DNS per cercare un record A. Questa versione non effettua tali richieste. La chat separata del prodotto può trasmettere la domanda e una breve cronologia a xAI al momento dell’invio. Questa versione non include tale chat.",
+      "Prima della pubblicazione occorre confermare indirizzo commerciale, numero IDI, trattamenti da parte di terzi, tempi di conservazione e trasferimenti internazionali. Questa bozza riguarda solo la versione locale.",
+      "Diritti commerciali riservati. La consultazione del codice sorgente non concede una licenza. Ogni componente è soggetto alle condizioni della propria licenza."
+    ],
+    "questions": [
+      [
+        "Quali dati lasciano il nostro ambiente?",
+        "Le prove originali possono restare sul dispositivo. Condividete solo la versione approvata con il destinatario concordato. Sito web, ordini, pagamenti e assistenza generano flussi di dati separati."
+      ],
+      [
+        "Dove e da chi vengono trattati i dati?",
+        "Scegliete l’archiviazione locale e l’archivio del destinatario. Hosting, sedi di assistenza, subfornitori e trasferimenti internazionali sono da confermare. Il trattamento esclusivamente in Svizzera non è garantito."
+      ],
+      [
+        "Come vengono separati gli accessi ai mandati?",
+        "Il progetto pilota comprende due utenti nominativi e uno spazio di lavoro approvato per un mandato autorizzato. La separazione tecnica tra clienti, i permessi per ruolo, SSO e SCIM restano da dimostrare."
+      ],
+      [
+        "Che cosa dimostra la firma?",
+        "Confermate la chiave pubblica tramite un canale indipendente. Ed25519 protegge l’inventario. Le impronte lo collegano ai file elencati. La firma non cifra i file e non convalida i risultati."
+      ],
+      [
+        "Che cosa succede ai dati alla scadenza del contratto?",
+        "Gestite voi le prove locali, le esportazioni e i backup. Concordate le scadenze di cancellazione prima dell’avvio. I termini del fornitore restano aperti. I destinatari possono ancora verificare gratuitamente i pacchetti archiviati offline."
+      ],
+      [
+        "Che cosa può verificare il revisore?",
+        "Una ricevuta datata documenta la consegna. Il destinatario verifica i file e consulta l’ambito del nuovo test. Un registro completo degli accessi e dei cambi di ruolo resta da dimostrare."
+      ],
+      [
+        "Quali riscontri sono disponibili sulla sicurezza del software?",
+        "Registrate le versioni esatte della Workbench e del verificatore. Mancano ancora un rapporto di verifica indipendente sulla Workbench, un elenco aggiornato dei componenti e scadenze vincolanti per gli aggiornamenti di sicurezza."
+      ],
+      [
+        "Come si gestiscono incidenti e interruzioni?",
+        "In caso di dubbi sulla chiave o sul pacchetto, sospendete la consegna e avvisate il responsabile del progetto pilota. Il fondatore attiva personalmente gli accessi. Il progetto pilota non include SLA contrattuali."
+      ],
+      [
+        "È disponibile un accordo sul trattamento dei dati (DPA)?",
+        "Un accordo standard non è ancora disponibile. Concordate ruoli, istruzioni, misure di protezione, subfornitori e cancellazione. Se è necessario un DPA, attendete la firma prima di iniziare il trattamento interessato."
+      ],
+      [
+        "È disponibile un rapporto SOC 2?",
+        "No. Se SOC 2 è obbligatorio, sospendete l’acquisto. Per un’eventuale deroga la documentazione su architettura, gestione delle chiavi, subfornitori e verifiche indipendenti è ancora incompleta."
+      ]
+    ],
+    "legal": [
+      "Zurigo",
+      "Parte contraente, registro di commercio e numero IVA",
+      "Responsabile dei contenuti del prodotto"
+    ],
+    "cli": [
+      "Verifica locale con Node.js",
+      "Le chiavi di prova incluse servono solo per la dimostrazione. L’esempio verifica le dichiarazioni registrate. Non conferma l’identità reale o le prove originali."
+    ],
+    "noScript": "La verifica nel browser richiede JavaScript. La guida spiega come verificare il pacchetto in locale con Node.js."
+  },
+  "ar": {
+    "eyebrow": "أدلة اختبار الاختراق",
+    "lead": "اربطوا النتائج بحالات التحقق ذات الصلة وسلّموا تقريراً موقّعاً. يمكن لعميلكم التحقق من الملفات مجاناً دون اتصال بالإنترنت. تبقى الأدلة الأصلية على جهازكم.",
+    "sample": "حالة افتراضية",
+    "caseTitle": "الوصول إلى الحساب",
+    "statement": "كشف الحساب",
+    "export": "التصدير",
+    "fixed": "تم التحقق من الإصلاح",
+    "unseen": "لم يُعَد اختباره",
+    "before": "قبل الإصلاح",
+    "after": "إعادة الاختبار",
+    "original": "كان بإمكان الضيف وصاحب الحساب قراءة كشف الحساب. وسُجّلت عملية التصدير بشكل منفصل.",
+    "checked": "الآن لا يستطيع قراءة الكشف سوى صاحب الحساب. لم تشمل إعادة الاختبار عملية التصدير، التي ما زالت بحاجة إلى المراجعة.",
+    "step": "مرحلة المراجعة",
+    "control": "حالة التحقق",
+    "expected": "يحق لصاحب الحساب وحده قراءة الكشف. يجب ألا يتلقّى الضيف محتواه.",
+    "decision": "قرار المراجعة",
+    "formats": "نسخة ثابتة",
+    "fee": "رسوم المستلم",
+    "case": "الحالة",
+    "finding": "النتيجة",
+    "retest": "إعادة الاختبار",
+    "handover": "التسليم",
+    "role": "للمهام المصرّح بها فقط",
+    "scope": "احتفظوا بالمصدر واتفقوا على نطاق المهمة وقواعد تنفيذها.",
+    "compare": "سجّلوا النتيجة المتوقعة والنتيجة الفعلية وحالة المقارنة.",
+    "confirm": "تبقى البيانات المستوردة مجرّد ملاحظة إلى أن تدعمها حالة تحقق صالحة.",
+    "newtest": "بيّنوا ما تغيّر وأيّ النتائج لم تشملها إعادة الاختبار.",
+    "freeze": "ثبّتوا نسخ JSON وHTML وPDF معاً. وقّعوا قائمة الملفات وأكّدوا المفتاح العام بشكل منفصل.",
+    "workflow": "من تحديد النطاق إلى التقرير الموقّع",
+    "procure": "الأمن والمشتريات",
+    "check": "ما الذي يمكن للمستلم التحقق منه؟",
+    "trust": "يربط التوقيع قائمة الملفات بمفتاح. تحقّقوا من البصمات الرقمية للملفات، وأكّدوا المفتاح عبر قناة مستقلة، وراجعوا النتائج بشكل منفصل.",
+    "handbook": "دليل المستلم",
+    "proof": "التحقق من النموذج الموقّع",
+    "security": "المراجعة الأمنية",
+    "plan": "30 يوماً · مستخدمان محددان بالاسم · مهمة واحدة",
+    "price": "السعر دون ضريبة القيمة المضافة",
+    "terms": "يُخصم 1,200 فرنك سويسري عند طلب Team أو Consultancy خلال 30 يوماً من القبول الموثّق للتجربة.",
+    "faq": "أسئلة فرق الأمن والمشتريات",
+    "printTip": "أسئلة الأمن الخاصة بالتجربة. راجعوا هذه النقاط مع فريق الأمن قبل مشاركة أيّ أدلة.",
+    "back": "الرئيسية",
+    "guide1": "احصلوا على الحزمة الأصلية دون أي تعديل من المرسل المخوّل.",
+    "guide2": "أكّدوا المفاتيح العامة الثلاثة عبر قناة أخرى موثوقة. يستخدم النموذج مفاتيح تجريبية فقط.",
+    "guide3": "قارنوا السجلات الموقّعة بالنتيجة. وراجعوا الأدلة الأصلية بشكل منفصل.",
+    "guide4": "توقّفوا إذا اختلف أحد الملفات أو ساوركم شك في المفتاح. سجّلوا الحالات التي ما زالت تتطلب إعادة الاختبار.",
+    "local": "معالجة محلية",
+    "noSeat": "لا يحتاج المستلم إلى ترخيص",
+    "copyNote": "يوضّح المثال كيفية اتخاذ القرار. استخدموا أداة التحقق لفحص حزمة موقّعة.",
+    "pageNames": [
+      "الرئيسية",
+      "البروتوكول",
+      "المنتج",
+      "التحقق",
+      "الأسعار",
+      "مركز الثقة",
+      "الدليل",
+      "الأبحاث",
+      "الشركة"
+    ],
+    "nav": [
+      "القائمة",
+      "اللغة",
+      "انتقل إلى المحتوى",
+      "إصدار مرجعي"
+    ],
+    "hero": [
+      "أدلة اختبار الاختراق.",
+      "جاهزة للتحقق."
+    ],
+    "reference": "Advance إصدار مرجعي محلي. ولبرنامج Workbench إصداراته المستقلة.",
+    "receipt": "إيصال التسجيل",
+    "proIntro": "يربط هذا المقترح بياناً موقّعاً بدليل وإيصال تسجيل محلي. ويبقى تقييم النتيجة من مسؤولية المراجع البشري. يُحدّد توقيع منفصل اعتماد المراجعة. يحاكي النموذج هذه الخطوة ولا يثبت أيّ هوية حقيقية.",
+    "proSteps": [
+      "يحدّد البيان نطاقه ومصدره. ويربطه التوقيع الصحيح بالمفتاح العام المستخدم للتحقق.",
+      "يرتبط البيان الموقّع بالبصمة الرقمية لسجلّ الدليل المرفق. ولا يُعاد بذلك فحص البيانات الأصلية.",
+      "يثبت دليلان إدراج البيان والاعتماد في السجلّ المحلي نفسه. ولا يثبتان توقيتاً مستقلاً أو وجود خدمة شفافية عامة."
+    ],
+    "productIntro": "يستورد برنامج Workbench الملاحظات من تقارير موجودة دون تشغيل أدوات اختبار. ولا تُعتمد النتيجة إلا بحالة تحقق صالحة ومراجعة بشرية.",
+    "verifyIntro": "تحقّقوا في المتصفح من البيان الموقّع والاعتماد المنفصل ودليلَي الإدراج المحليين. استخدموا النموذج التجريبي أو حزمة Advance متوافقة. لا تُرفع أي ملفات.",
+    "docsIntro": "يتطلّب Advance ملف packet.json وملف anchors.json موثّقاً عبر قناة مستقلة. افتحوا الملفين في متصفح معتمد. لحزم Workbench القديمة استخدموا أداة التحقق المتوافقة معها.",
+    "sales": "الأسعار بالفرنك السويسري دون ضريبة القيمة المضافة. تتلقّون عرضاً بالبريد الإلكتروني وتدفعون بتحويل مصرفي. يفعّل المؤسس الوصول يدوياً. لا تتوفر باقة Enterprise.",
+    "conditions": [
+      "دفعة واحدة",
+      "سنوياً",
+      "مستخدم واحد للمراجعات الداخلية.",
+      "حتى خمسة مستخدمين للمراجعات الداخلية.",
+      "حتى خمسة مستخدمين، بما في ذلك مهام العملاء المصرّح بها.",
+      "جلستان مدة كل منهما 90 دقيقة وورشة عمل للنتائج.",
+      "طلبات عروض الأسعار"
+    ],
+    "researchIntro": "ما الذي يدعم صحة الإصلاح؟ تستخدم التجارب الفكرية التالية حالات افتراضية فقط ولا تصدر أحكاماً على أنظمة العملاء.",
+    "researchRows": [
+      "حظر الجميع",
+      "لنفترض أن صاحب الحساب لم يعد يستطيع قراءة كشفه أيضاً. عندها تفشل حالة التحقق الإيجابية، ولا يتوفر دليل على أن قاعدة الوصول المعدّلة تعمل.",
+      "تصدير خارج النطاق",
+      "شملت المراجعة كشف الحساب وحده. لذلك يمكن قبول الكشف فقط. وتظل عملية التصدير على آخر حالة معروفة لها.",
+      "ملف عُدّل بعد التوقيع",
+      "إذا تغيّر بايت واحد من الملف المسجّل فلن تتطابق البصمة. أوقفوا القبول حتى لو ظل توقيع قائمة الملفات صحيحاً."
+    ],
+    "securityReport": [
+      "الإبلاغ عن مشكلة أمنية",
+      "مسار مقترح للإبلاغ. استخدموا العنوان [Security] مع اسم المنتج والأثر والوقت والمنطقة الزمنية بالألمانية أو الإنجليزية. هذا ليس تصريحاً للاختبار. أرسلوا أولاً وصفاً موجزاً والإصدار المتأثر فقط. لا ترسلوا مفاتيح خاصة أو أدلة أصلية أو معلومات العملاء. سنتفق على قناة آمنة بشكل منفصل."
+    ],
+    "identity": [
+      "المزوّد والبيانات القانونية",
+      "المؤسس",
+      "سويسرا",
+      "عنوان العمل",
+      "معرّف المؤسسة السويسري (UID)",
+      "بانتظار التأكيد",
+      "التواصل",
+      "إشعار الخصوصية",
+      "الحقوق"
+    ],
+    "privacy": [
+      "لا يستخدم هذا الإصدار المحلي خدمات تحليل أو إعلانات. يُفحص النموذج في المتصفح. وقد يسجّل خادم HTTP المحلي بيانات تقنية عن الوصول.",
+      "عند المراسلة بالبريد الإلكتروني يصل عنوانكم ورسالتكم إلى المزوّد وخدمات البريد المعنيّة لمعالجة طلبكم. يمكنكم طلب الاطلاع على البيانات أو تصحيحها أو حذفها عبر عنوان التواصل.",
+      "قد ترسل وظيفة منفصلة خاصة بالبنية التحتية اسم نطاق مصرّح به إلى Google Public DNS للاستعلام عن سجل من النوع A. لا يُجري هذا الإصدار أيّ استعلام من هذا النوع. قد تُرسل خدمة المحادثة المنفصلة سؤالكم وسجلاً موجزاً إلى xAI عند الإرسال. هذه الخدمة غير موجودة هنا.",
+      "يجب تأكيد عنوان العمل ومعرّف المؤسسة ومعالجة البيانات لدى أطراف أخرى ومدد الاحتفاظ والنقل الدولي قبل النشر. تخصّ هذه المسودة الإصدار المحلي فقط.",
+      "الحقوق التجارية محفوظة. الاطلاع على الشيفرة المصدرية لا يمنح ترخيصاً. يخضع كل مكوّن لشروط الترخيص الخاصة به."
+    ],
+    "questions": [
+      [
+        "ما البيانات التي تغادر بيئتنا؟",
+        "يمكن إبقاء الأدلة الأصلية على جهازكم. ترسلون النسخة المعتمدة فقط إلى المستلم المتفق عليه. ولتصفح الموقع والطلبات والمدفوعات والدعم مسارات بيانات منفصلة."
+      ],
+      [
+        "أين تُعالَج البيانات ومن يعالجها؟",
+        "تختارون مكان التخزين المحلي وأرشيف المستلم. لا تزال تفاصيل الاستضافة ومواقع الدعم والمعالجين الفرعيين ونقل البيانات عبر الحدود قيد التحقق. لا نضمن حصر المعالجة في سويسرا."
+      ],
+      [
+        "كيف تُفصل صلاحيات الوصول بين المهام؟",
+        "تشمل التجربة مستخدمَين محددَين بالاسم ومساحة عمل معتمدة لمهمة واحدة مصرّح بها. لا تزال أدلة العزل التقني بين العملاء والصلاحيات حسب الدور ودعم SSO وSCIM مطلوبة."
+      ],
+      [
+        "ماذا يثبت التوقيع؟",
+        "تحققوا من المفتاح العام عبر قناة مستقلة. يحمي توقيع Ed25519 قائمة الملفات وتربط البصمات الرقمية الملفات المدرجة بها. لا يشفّر التوقيع الملفات ولا يثبت صحة النتائج."
+      ],
+      [
+        "ماذا يحدث لبياناتنا بعد انتهاء العقد؟",
+        "تديرون الأدلة المحلية والملفات المصدّرة والنسخ الاحتياطية. اتفقوا مسبقاً على مواعيد الحذف. لم تُحدّد مدد الاحتفاظ لدى المزوّد بعد. يظل التحقق من الحزم المؤرشفة مجانياً للمستلمين دون اتصال بالإنترنت."
+      ],
+      [
+        "ما الذي يمكن للمدقق مراجعته؟",
+        "يوثّق إيصال مؤرّخ التسليم أثناء التجربة. يمكن للمستلم التحقق من الملفات ومراجعة النطاق الموثّق لإعادة الاختبار. لم يثبت بعد توفّر سجل كامل لعمليات الوصول وتغييرات الأدوار."
+      ],
+      [
+        "ما الأدلة المتاحة على أمان البرمجيات؟",
+        "سجّلوا الإصدار الدقيق لكل من Workbench وأداة التحقق أثناء التجربة. لم يتوفر بعد تقرير تقييم مستقل لبرنامج Workbench أو قائمة محدّثة بالمكونات أو مواعيد ملزمة للتحديثات الأمنية."
+      ],
+      [
+        "ماذا نفعل عند وقوع حادث أو انقطاع الخدمة؟",
+        "عند الشك في المفتاح أو الحزمة، أوقفوا التسليم وأبلغوا مسؤول التجربة. يتولى المؤسس تفعيل الوصول يدوياً. لا تشمل التجربة اتفاقية تعاقدية لمستوى الخدمة (SLA)."
+      ],
+      [
+        "هل تتوفر اتفاقية لمعالجة البيانات (DPA)؟",
+        "لا يتوفر نموذج موحّد بعد. اتفقوا على الأدوار والتعليمات وتدابير الحماية والمعالجين الفرعيين وشروط الحذف. إذا كانت الاتفاقية مطلوبة، فلا تبدأ المعالجة المعنية قبل توقيعها."
+      ],
+      [
+        "هل يتوفر تقرير SOC 2؟",
+        "لا. إذا كان تقرير SOC 2 إلزامياً، فأوقفوا إجراءات الشراء. لا تزال وثائق البنية التقنية وإدارة المفاتيح والمعالجين الفرعيين والاختبارات المستقلة اللازمة لدراسة أي استثناء غير مكتملة."
+      ]
+    ],
+    "legal": [
+      "زيورخ",
+      "الطرف المتعاقد والتسجيل التجاري ورقم ضريبة القيمة المضافة",
+      "المسؤول عن محتوى المنتج"
+    ],
+    "cli": [
+      "التحقق محلياً باستخدام Node.js",
+      "مفاتيح الاختبار المرفقة للعرض فقط. يفحص المثال البيانات المسجّلة ولا يؤكّد هوية حقيقية أو صحة الأدلة الأصلية."
+    ],
+    "noScript": "يتطلّب التحقّق في المتصفّح تفعيل JavaScript. يوضّح الدليل كيفية التحقّق محلياً باستخدام Node.js."
+  }
+}
