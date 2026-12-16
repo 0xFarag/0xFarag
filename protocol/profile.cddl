@@ -1,0 +1,11 @@
+; RFC 9943 / RFC 9942 restricted two-leaf inclusion profile
+transparent = #6.18([bstr .cbor signed-header, {394 => [bstr .cbor receipt]}, bstr, signature])
+clean = #6.18([bstr .cbor signed-header, {}, bstr, signature])
+receipt = #6.18([bstr .cbor log-header, {396 => {-1 => [bstr .cbor proof]}}, nil, signature])
+proof = [2, 0 / 1, [digest]]
+signed-header = {1 => -19, 3 => "application/json", 4 => digest, 15 => claims}
+log-header = {1 => -19, 4 => digest, 15 => claims, 395 => 1}
+claims = {1 => tstr, 2 => tstr, 6 => 1..4294967295}
+digest = bstr .size 32
+signature = bstr .size 64
+signature-input = ["Signature1", bstr, h'', bstr]

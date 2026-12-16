@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:authzledger:advance:1.5.5:packet",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": "1.5.5"
+        },
+        "tenant": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "mandate": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "roe": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "human",
+                "tool",
+                "ai"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,39}$"
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "resource": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,39}$"
+              },
+              "runs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "release": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "owner": {
+                      "enum": [
+                        "allow",
+                        "deny",
+                        "unknown"
+                      ]
+                    },
+                    "guest": {
+                      "enum": [
+                        "allow",
+                        "deny",
+                        "unknown"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "release",
+                    "owner",
+                    "guest",
+                    "evidence"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 8
+              },
+              "remediation": {
+                "enum": [
+                  "claimed",
+                  "none"
+                ]
+              },
+              "risk": {
+                "enum": [
+                  "requested",
+                  "none"
+                ]
+              }
+            },
+            "required": [
+              "resource",
+              "runs",
+              "remediation",
+              "risk"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "v",
+        "tenant",
+        "mandate",
+        "scope",
+        "roe",
+        "origin",
+        "items"
+      ]
+    },
+    "registeredAt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "statement": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 32768
+    },
+    "review": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 32768
+    },
+    "receiptSignature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 86,
+      "minLength": 86
+    }
+  },
+  "required": [
+    "evidence",
+    "registeredAt",
+    "statement",
+    "review",
+    "receiptSignature"
+  ]
+}
