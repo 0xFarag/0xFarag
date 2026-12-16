@@ -1,0 +1,49 @@
+name: Publish the tested Advance 1.5.5 reference
+on:
+  push:
+    branches: [advance/world-first]
+    paths: [.github/workflows/advance-155.yml]
+permissions:
+  contents: read
+concurrency:
+  group: advance-release-155
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == '0xFarag/0xFarag' && github.event.before == '5b17852852efaa017e3682d60e4672e07c4cb8fc' && github.event.forced == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    env:
+      RELEASE_SHA: '5b17852852efaa017e3682d60e4672e07c4cb8fc'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Verify the exact source and deterministic distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          node --test protocol/verify.test.cjs
+          python3 -m unittest discover -s matrix -p 'test_*.py'
+          python3 web/test_site.py
+          python3 tools/package.py
+          (cd release && sha256sum --check SHA256SUMS)
+          echo '2a723b185c70ba633137d85acc9ab2733ea0adbfb1141f5b9ba0dc75910b8429  release/AuthzLedger-Advance-1.5.5.zip' | sha256sum --check -
+          unzip -q release/AuthzLedger-Advance-1.5.5.zip -d "$RUNNER_TEMP/advance"
+          (cd "$RUNNER_TEMP/advance/AuthzLedger-Advance-1.5.5" && node protocol/cli.cjs fixtures/packet.json --trust fixtures/anchors.json)
+      - name: Publish only v1.5.5 on the tested commit without replacing the Workbench latest link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/advance/world-first" --jq .object.sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v1.5.5" --jq 'length')" = 0
+          gh release create v1.5.5 release/AuthzLedger-Advance-1.5.5.zip release/SHA256SUMS --target "$RELEASE_SHA" --latest=false --title "AuthzLedger Advance 1.5.5" --notes-file advance/RELEASE.md
