@@ -1,83 +1,54 @@
-![0xFarag — Web and API Security](assets/profile-header.svg)
+# AuthzLedger Advance 1.5.5
 
-# Nasser Aldin Farag · 0xFarag
+**Which fixes were verified, and which items still need a retest?**
 
-**[AuthzLedger · Verifiable pentest handovers](https://authzledger.com/)** · [Verify a sample](https://authzledger.com/pruefen/)
+This reference implementation binds the recorded control evidence and retest decisions to an issuer signature, a separate review signature and a local two-entry inclusion receipt. Recipients can check the example without a paid account, cloud service, API token or scanner.
 
-**Penetration Testing · Web & API Security · Security Engineering**  
-Zürich, Switzerland
+Advance is a separate offline evidence profile. The [classic Workbench release](https://github.com/0xFarag/0xFarag/releases/tag/v1.5.0) and Team packages have their own formats. The Advance reader rejects unrelated formats. The source branch contains a local preview of the website. It does not deploy the preview.
 
-I bring more than ten years of system engineering experience and a background in web security to practical security assessment. My work follows a clear standard: understand the system, reproduce the finding, explain its impact and verify the fix.
+## Verify in a minute
 
-My focus is application security, authorization testing and security automation. I build reproducible working examples that make technical reasoning and remediation inspectable.
+With Node.js 24, from this directory:
 
-**Open to permanent roles in penetration testing, Web/API security, AppSec and security engineering in Switzerland.** I also build AuthzLedger, a local evidence workbench for pentesters and AppSec teams.
+```sh
+node protocol/cli.cjs fixtures/packet.json --trust fixtures/anchors.json
+```
 
-[LinkedIn](https://www.linkedin.com/in/nasser-aldin-farag-974697412/) · [GitHub projects](https://github.com/0xFarag?tab=repositories) · [YouTube](https://www.youtube.com/@0xFarag) · [TryHackMe](https://tryhackme.com/p/0xFarag)
+For the interactive walkthrough, use Python 3.11 or newer:
 
-<a name="authzledger-150"></a>
+```sh
+python3 web/build.py
+```
 
-## AuthzLedger · Verifiable pentest handovers
+Open **web/dist/index.html** in a recent browser with Web Crypto Ed25519 support. The offline release ZIP already includes the built pages. If your browser restricts local Web Crypto, serve only the built directory on the local loopback interface with `python3 -m http.server 8090 --bind 127.0.0.1 --directory web/dist` and open [localhost](http://127.0.0.1:8090/).
 
-<a href="https://authzledger.com/"><img src="assets/authzledger-logo.png" alt="AuthzLedger website" width="72" height="72"></a>
+Choose **Verify sample**. Then check the altered copy. The first check should match. The second should be rejected. The same example can be opened as a pair of local files. Both the browser and CLI enforce the exact Advance profile. Files are not transferred to an external service.
 
-**Which fixes can your client accept, and which still need a retest?**
+| AL-07 example | Expected result |
+| --- | --- |
+| statement | fix_verified |
+| export | not_retested |
+| summary | open |
+| archive | regression |
+| notice | observation |
+| ledger | inconclusive |
 
-AuthzLedger connects observations from an authorized engagement to the agreed scope and supporting controls. Raw evidence stays local. The reviewer selects what to share in a frozen JSON, HTML and PDF snapshot with an Ed25519-signed inventory.
+**Trust boundary.** The fixture keys are deliberately public. The simulated review is not a real person's authorization. The included trust file is for demonstration only. For a real engagement, independently verify the origin, role, authority, mandate, clock policy and revocation state of all three public keys. Never trust a key file supplied alongside untrusted evidence. Signing, times and hashes cannot establish that a factual conclusion is correct. The local register has no global consistency guarantee. Use synthetic data until the relevant controls and handling agreements are in place.
 
-| Example from a selective retest | What the recipient can conclude |
-| :--- | :--- |
-| Statement access · `fix_verified` | The correction was verified for the recorded roles and version. |
-| Export access · `not_retested` | The export was outside this retest. It still needs a decision. |
+## Reproduce
 
-Recipients can verify the files offline for free with a separately confirmed public key. The signature covers file integrity. The reviewer assesses whether the evidence supports the conclusion.
+```sh
+node --test protocol/verify.test.cjs
+node protocol/example.cjs output-example
+python3 -m unittest discover -s matrix -p 'test_*.py'
+python3 web/test_site.py
+python3 tools/package.py
+```
 
-**[Verify a sample](https://authzledger.com/pruefen/)** · [Read the handover guide](AUTHZLEDGER.md) · [Review the 30-day pilot](https://authzledger.com/pilot/) · [Security review](https://authzledger.com/#security-review)
+Use a new output directory for each run. Writers refuse to replace fixture files. The normal runtime has no third-party package dependencies. Optional cross-checks are documented in [the test notes](advance/TESTS.md).
 
-[Stable Workbench v1.5.0](https://github.com/0xFarag/0xFarag/releases/tag/v1.5.0) · [Team and recipient downloads](https://authzledger.com/downloads/) · [Commercial licensing](AUTHZLEDGER_RIGHTS.md)
+[Profile, boundaries and standard mappings](advance/03-Protokoll.md) · [Release notes](advance/RELEASE.md) · [JSON Schema](protocol/packet.schema.json) · [Trust schema](protocol/anchors.schema.json) · [CDDL](protocol/profile.cddl)
 
-## Selected engineering work
+The [matrix helper](matrix/review.py) compares existing, authorized role records. It does not originate requests. Keep raw customer files and operator keys out of this repository. Send a minimal description of any suspected issue to [contact@authzledger.com](mailto:contact@authzledger.com). Do not send customer records or secrets.
 
-| Project | Purpose | What to inspect |
-| :--- | :--- | :--- |
-| [**API Authorization Lab**](https://github.com/0xFarag/api-authorization-lab) | Make object-level authorization failures reproducible. | Local invoice API, ownership enforcement and before/after HTTP evidence. |
-| [**Nmap Evidence Report**](https://github.com/0xFarag/nmap-evidence-report) | Turn scan output into usable assessment evidence. | Offline XML processing, Markdown/JSON reports and preservation of observed states. |
-| [**Pentest Case Study**](https://github.com/0xFarag/pentest-case-study) | Connect a technical finding to a clear remediation decision. | Scope, impact, request/response evidence, fix and retest. |
-| [**Offensive Security Labs**](https://github.com/0xFarag/offensive-security-labs) | Explore security boundaries through executable examples. | Exploit/fix pairs across OAuth, SSRF, CI and API security, with regression checks. |
-| [**TryHackMe Reports**](https://github.com/0xFarag/tryhackme-writeups) | Document technical reasoning and lessons from completed rooms. | Learning retrospectives, remediation analysis and proposed retest criteria. |
-
-The runnable labs and sample assessment use synthetic data in local environments. They are separate from client engagements. TryHackMe reports distinguish completed learning activities from proposed retests.
-
-## Technical focus
-
-**Web & API security** — HTTP, authentication boundaries, object-level access control, finding validation and retesting.  
-**Systems** — Windows/Linux, networking, operations and system engineering.  
-**Security engineering** — Python automation, structured evidence, reproducible tests and clear technical reporting.  
-**Continuing development** — Active Directory security, offensive security methodology and red teaming.
-
-## Credentials
-
-| Credential | Issuer | Earned |
-| :--- | :--- | :--- |
-| **PNPT** — Practical Network Penetration Tester | TCM Security | 2024 |
-| **PenTest+** | CompTIA | 2024 |
-| **OPST** — OSSTMM Professional Security Tester | ISECOM | 2024 |
-| **PJPT** | TCM Security | 2023 |
-| **eJPT** | INE | 2023 |
-| **CC** — Certified in Cybersecurity | ISC² | 2024 |
-| **ICCA** — INE Certified Cloud Associate | INE | 2023 |
-| **Google Cybersecurity Professional Certificate** | Google | 2023 |
-
-## Work with me
-
-I am seeking a permanent cybersecurity role in Switzerland, with a focus on penetration testing, Web/API security, AppSec or security engineering. I welcome technical conversations about the trade-offs, test design and evidence behind these projects.
-
-**[Contact me on LinkedIn →](https://www.linkedin.com/in/nasser-aldin-farag-974697412/)**
-
-## Rights and permissions
-
-Copyright © 2026 Nasser Aldin Farag (0xFarag). All rights reserved.
-
-Nasser Aldin Farag is the sole holder of the copyright and the other exclusive rights in his own protectable work, including AuthzLedger and this personal brand. No co-ownership is granted. Publication does not transfer those rights and does not grant a licence to copy, modify, redistribute or exploit them commercially. A separate written licence is required.
-
-GitHub's terms for viewing and forking a public repository, mandatory law, and third-party licences remain in force. Earlier MIT text applies only to copies that already received it. [Rights and commercial licensing](AUTHZLEDGER_RIGHTS.md) · [Profile licence](LICENSE).
+© 2026 Nasser Aldin Farag (0xFarag). Source-visible. [Repository terms](LICENSE) and existing rights notices apply. The public specification is a draft. Changes to licensing require a separate decision.
