@@ -1,0 +1,116 @@
+{
+  "Meine Jahreslizenzen": [
+    "My annual licences",
+    "Mes licences annuelles",
+    "Le mie licenze annuali",
+    "تراخيصي السنوية"
+  ],
+  "Lizenzen werden geprüft …": [
+    "Checking licences …",
+    "Vérification des licences …",
+    "Verifica delle licenze …",
+    "جارٍ التحقق من التراخيص …"
+  ],
+  "Aktive Jahreslizenzen": [
+    "Active annual licences",
+    "Licences annuelles actives",
+    "Licenze annuali attive",
+    "التراخيص السنوية النشطة"
+  ],
+  "Für dieses Konto ist keine aktive Jahreslizenz bestätigt.": [
+    "No active annual licence is confirmed for this account.",
+    "Aucune licence annuelle active n’est confirmée pour ce compte.",
+    "Per questo account non risulta alcuna licenza annuale attiva.",
+    "لم يتم تأكيد أي ترخيص سنوي نشط لهذا الحساب."
+  ],
+  "Ihre Lizenzen können momentan nicht geprüft werden.": [
+    "Your licences cannot be checked at the moment.",
+    "Vos licences ne peuvent pas être vérifiées pour le moment.",
+    "Al momento non è possibile verificare le licenze.",
+    "يتعذر التحقق من تراخيصك حالياً."
+  ],
+  "Ein Zahlungsanbieter ist momentan nicht erreichbar. Weitere Lizenzen können fehlen.": [
+    "A payment provider is unavailable. Some licences may be missing.",
+    "Un prestataire de paiement est indisponible. Certaines licences peuvent manquer.",
+    "Un gestore di pagamenti non è disponibile. Alcune licenze potrebbero non comparire.",
+    "إحدى خدمات الدفع غير متاحة حالياً. قد لا تظهر بعض التراخيص."
+  ],
+  "Melden Sie sich mit dem Passkey Ihres Kaufs an.": [
+    "Sign in with the passkey used for your purchase.",
+    "Connectez-vous avec la clé d’accès utilisée lors de l’achat.",
+    "Accedi con la passkey usata per l’acquisto.",
+    "سجّل الدخول بمفتاح المرور المستخدم عند الشراء."
+  ],
+  "eine Person": [
+    "one person",
+    "une personne",
+    "una persona",
+    "شخص واحد"
+  ],
+  "bis fünf Personen": [
+    "up to five people",
+    "jusqu’à cinq personnes",
+    "fino a cinque persone",
+    "حتى خمسة أشخاص"
+  ],
+  "AuthzLedger {plan} · {seats} · gültig bis {date}": [
+    "AuthzLedger {plan} · {seats} · valid until {date}",
+    "AuthzLedger {plan} · {seats} · valable jusqu’au {date}",
+    "AuthzLedger {plan} · {seats} · valida fino al {date}",
+    "AuthzLedger {plan} · {seats} · صالح حتى {date}"
+  ],
+  "Mit Passkey zur Kasse": [
+    "Sign in with a passkey to check out",
+    "Passer à la caisse avec une clé d’accès",
+    "Accedi con passkey per acquistare",
+    "تسجيل الدخول بمفتاح المرور للشراء"
+  ],
+  "Für den Kauf wird die Lizenz Ihrem Passkey-Konto zugeordnet.": [
+    "Your purchase will be linked to your passkey account.",
+    "Votre achat sera associé à votre compte avec clé d’accès.",
+    "L’acquisto verrà collegato al tuo account con passkey.",
+    "سيرتبط الترخيص بحساب مفتاح المرور الخاص بك عند الشراء."
+  ],
+  "Die Stripe-Kasse ist noch nicht freigeschaltet. Sie können eine Offerte anfragen.": [
+    "Stripe checkout is not yet available. You can request a quote.",
+    "Le paiement Stripe n’est pas encore disponible. Vous pouvez demander un devis.",
+    "Il pagamento con Stripe non è ancora disponibile. Puoi richiedere un preventivo.",
+    "الدفع عبر Stripe غير متاح بعد. يمكنك طلب عرض سعر."
+  ],
+  "Eine persönliche Offerte erhalten Sie per E-Mail.": [
+    "You can request a personal quote by email.",
+    "Vous pouvez demander un devis personnalisé par e-mail.",
+    "Puoi richiedere un preventivo personalizzato via e-mail.",
+    "يمكنك طلب عرض سعر خاص عبر البريد الإلكتروني."
+  ],
+  "Den Zahlungsstatus finden Sie auch beim gewählten Zahlungsanbieter.": [
+    "You can also check the payment status with your payment provider.",
+    "Vous pouvez également consulter l’état du paiement auprès du prestataire choisi.",
+    "Puoi verificare lo stato del pagamento anche presso il gestore scelto.",
+    "يمكنك أيضاً التحقق من حالة الدفع لدى مزوّد الخدمة الذي اخترته."
+  ],
+  "Im Kundenkonto sehen Sie die mit Ihrem Passkey verknüpften Lizenzen.": [
+    "Your account shows the licences linked to your passkey.",
+    "Votre compte affiche les licences associées à votre clé d’accès.",
+    "Il tuo account mostra le licenze collegate alla tua passkey.",
+    "يعرض حسابك التراخيص المرتبطة بمفتاح المرور."
+  ],
+  "Die Jahreslizenz wird jährlich wiederkehrend abgerechnet. Die Rechnungsdaten geben Sie beim gewählten Zahlungsanbieter ein.": [
+    "Your annual licence renews each year. Enter your billing details with the payment provider you choose.",
+    "Votre licence annuelle est facturée chaque année. Saisissez les informations de facturation auprès du prestataire de paiement choisi.",
+    "La licenza viene fatturata ogni anno. Inserisci i dati di fatturazione presso il gestore di pagamenti scelto.",
+    "يتجدد دفع الترخيص كل سنة. أدخل بيانات الفوترة لدى مزوّد الدفع الذي اخترته."
+  ],
+  "Ihr Website-Konto und der Zugriff auf zugeordnete Lizenzen werden dauerhaft gelöscht. Ein bestehendes Abo läuft weiter, bis Sie es beim Zahlungsanbieter kündigen. Entfernen Sie den Passkey anschliessend aus Ihrem Passwortmanager.": [
+    "Your website account and access to linked licences will be deleted permanently. An existing subscription continues until you cancel it with the payment provider. Then remove the passkey from your password manager.",
+    "Votre compte et l’accès à ses licences seront définitivement supprimés. Tout abonnement en cours continue jusqu’à sa résiliation auprès du prestataire de paiement. Supprimez ensuite la clé d’accès de votre gestionnaire de mots de passe.",
+    "Il tuo account e l’accesso alle licenze collegate verranno eliminati definitivamente. Un abbonamento attivo continua finché non lo annulli presso il gestore di pagamenti. Elimina poi la passkey dal gestore delle password.",
+    "سيُحذف حسابك على الموقع وإمكانية الوصول إلى التراخيص المرتبطة به نهائياً. يظل أي اشتراك قائم سارياً حتى تلغيه لدى مزوّد الدفع. بعد ذلك أزِل مفتاح المرور من مدير كلمات المرور."
+  ],
+  "Zur Kasse": [
+    "Go to checkout",
+    "Passer à la caisse",
+    "Vai alla cassa",
+    "المتابعة للدفع"
+  ]
+}

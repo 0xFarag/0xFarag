@@ -24,11 +24,12 @@
 </div>
 <div id="account" hidden>
 <dl class="facts"><div><dt>Kontokennung</dt><dd><code dir="ltr" id="account-id"></code></dd></div><div><dt>Erstellt am</dt><dd id="account-created"></dd></div></dl>
+<a class="primary" id="purchase-return" href="/konto/#jahreslizenzen" hidden>Meine Jahreslizenzen</a>
 <nav class="tool-links" aria-label="Werkzeuge"><a href="/import/">Werkzeugportal</a><a href="/workbench/">Evidence Workbench</a><a href="/dateipruefung/">Dateiprüfung</a></nav>
 <p class="muted">Eine neue Anmeldung mit diesem Konto beendet die bisherige Sitzung.</p>
 <div class="actions"><button type="button" id="logout" class="primary">Abmelden</button><button type="button" id="delete-open" class="text-button">Konto löschen</button></div>
 <button type="button" id="reauth" hidden>Passkey erneut bestätigen</button>
-<div id="confirm-delete" class="confirmation" hidden><p>Ihr Website-Konto und sein Zugang werden dauerhaft gelöscht. Entfernen Sie den Passkey anschliessend aus Ihrem Passwortmanager.</p><div class="actions"><button type="button" id="delete-cancel">Abbrechen</button><button type="button" id="delete-confirm" class="danger">Konto endgültig löschen</button></div></div>
+<div id="confirm-delete" class="confirmation" hidden><p>Ihr Website-Konto und der Zugriff auf zugeordnete Lizenzen werden dauerhaft gelöscht. Ein bestehendes Abo läuft weiter, bis Sie es beim Zahlungsanbieter kündigen. Entfernen Sie den Passkey anschliessend aus Ihrem Passwortmanager.</p><div class="actions"><button type="button" id="delete-cancel">Abbrechen</button><button type="button" id="delete-confirm" class="danger">Konto endgültig löschen</button></div></div>
 </div>
 <button type="button" id="retry" hidden>Erneut prüfen</button>
 </section>

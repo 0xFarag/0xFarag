@@ -69,6 +69,12 @@
     }
   ],
   "redirects": [
+    {"source":"/abos/:path*","has":[{"type":"host","value":"www.authzledger.com"}],"destination":"https://authzledger.com/abos/:path*","permanent":false},
+    {"source":"/:locale(de|en|fr|it|ar)/abos/:path*","has":[{"type":"host","value":"www.authzledger.com"}],"destination":"https://authzledger.com/:locale/abos/:path*","permanent":false},
+    {"source":"/kasse/:path*","has":[{"type":"host","value":"www.authzledger.com"}],"destination":"https://authzledger.com/kasse/:path*","permanent":false},
+    {"source":"/:locale(de|en|fr|it|ar)/kasse/:path*","has":[{"type":"host","value":"www.authzledger.com"}],"destination":"https://authzledger.com/:locale/kasse/:path*","permanent":false},
+    {"source":"/konto/:path*","has":[{"type":"host","value":"www.authzledger.com"}],"destination":"https://authzledger.com/konto/:path*","permanent":false},
+    {"source":"/:locale(de|en|fr|it|ar)/konto/:path*","has":[{"type":"host","value":"www.authzledger.com"}],"destination":"https://authzledger.com/:locale/konto/:path*","permanent":false},
     {"source": "/anmeldung/:path*","has": [{"type": "host","value": "www.authzledger.com"}],"destination": "https://authzledger.com/anmeldung/:path*","permanent": false},
     {"source": "/anmeldung/:path*","has": [{"type": "host","value": "authzledger.vercel.app"}],"destination": "https://authzledger.com/anmeldung/:path*","permanent": false},
     {"source": "/anmeldung/:path*","has": [{"type": "host","value": "authzledger-auth-zl-edger.vercel.app"}],"destination": "https://authzledger.com/anmeldung/:path*","permanent": false},

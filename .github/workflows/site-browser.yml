@@ -49,7 +49,7 @@ jobs:
       - name: Verify native policy permissions, retests, file triage and vetted access
         run: node --test qa/rbac-policy.test.mjs qa/rbac-retest.test.mjs qa/rbac-browser.cjs qa/rbac-matrix.test.mjs qa/rbac-matrix-browser.cjs qa/file-triage.test.mjs qa/file-triage-browser.cjs qa/pro-review.cjs qa/pro-access-browser.cjs
       - name: Verify billing readiness, checkout and customer journeys
-        run: node --test qa/billing-api.cjs qa/customer.cjs qa/customer-browser.cjs
+        run: node --test qa/billing-api.cjs qa/billing-readiness.cjs qa/stripe-fulfillment.cjs qa/stripe-license.cjs qa/commercial-license.cjs qa/paypal.cjs qa/customer.cjs qa/customer-browser.cjs
       - name: Build standalone language routes
         run: node scripts/build-locales.mjs
       - name: Verify language switching, direction and retained state
