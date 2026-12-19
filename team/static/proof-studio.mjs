@@ -1,4 +1,5 @@
 // © Nasser Aldin Farag (0xFarag). All rights reserved.
+import {summaryPanel} from './console.mjs';
 import {proofText} from './proof-texts.mjs';
 import {managementHtml} from './management-report.mjs';
 import {scannerPriorities} from './scanner-priority.mjs';
@@ -51,7 +52,12 @@ function table(headings,rows) {
     const tr = body.insertRow();
     for (const value of row) {
       const td = tr.insertCell();
-      if (value instanceof Node) td.append(value);
+      if (td.cellIndex>=2) td.dataset.head=headings[td.cellIndex] || '';
+      if (value instanceof Node) {
+        td.append(value);
+        if (value.nodeName==='CODE' && /^(confirmed|resolved_check|regression|inconclusive|not_retested|budget_blocked|out_of_scope|testability_lost|not_applicable)$/.test(value.textContent))
+          value.dataset.verdict=value.textContent;
+      }
       else td.textContent = value == null ? '—' : String(value);
     }
   }
@@ -74,7 +80,7 @@ function secretBox(value, title) {
   return field(title,input);
 }
 
-export function createProofStudio(root,{request,encodeFile,fileBytes,saveBlob,onUnauthorized}) {
+export function createProofStudio(root,{request,encodeFile,fileBytes,saveBlob,onUnauthorized,startAt=0}) {
   let lang = 'de', member, runs = [], active, stage = 0, generation = 0, busy = false, keys;
   const txt = key => proofText(key,lang);
   const say = (key,details='') => {
@@ -141,6 +147,7 @@ export function createProofStudio(root,{request,encodeFile,fileBytes,saveBlob,on
         const response = await get(base()+'/'+encodeURIComponent(runs[0].id));
         if (stamp !== generation) return;
         active = response.run;
+        stage = startAt;
       }
       draw();
     } catch (error) {
@@ -193,6 +200,7 @@ export function createProofStudio(root,{request,encodeFile,fileBytes,saveBlob,on
     for (const [i,name] of steps.entries()) {
       const item=button(txt(name),() => toStage(i),'ps-step');
       item.prepend(element('span',String(i+1),'ps-no'));
+      if (i < stage) item.classList.add('passed');
       if (i === stage) item.setAttribute('aria-current','step');
       item.disabled=(!active && i > 0) || (i >= 2 && !active?.sources?.length);
       nav.append(item);
@@ -244,7 +252,10 @@ export function createProofStudio(root,{request,encodeFile,fileBytes,saveBlob,on
     header.append(element('h3',txt(steps[stage])));
     if (active) header.append(element('span',txt(active.mode),'ps-mode '+(active.mode==='lab'?'ps-lab':'')));
     panel.append(header);
-    root.append(top,navigation(),message,panel);
+    root.append(top);
+    if (active) root.append(summaryPanel(active,lang,stage));
+    root.append(navigation(),message,panel);
+    panel.dataset.step=steps[stage];
     if (stage===0) scopePanel(panel);
     else if (stage===1) importPanel(panel);
     else if (stage===2) proofPanel(panel);
@@ -320,6 +331,15 @@ export function createProofStudio(root,{request,encodeFile,fileBytes,saveBlob,on
       updateRun(run); stage=1; draw(); say('scopeSaved'); focusStage();
     }),'create');
     node.append(field(txt('mode'),mode),note('modeHint'),values,labDescription,submit);
+    const aside = element('aside',null,'lab-card');
+    const title = element('h4',txt('lab'));
+    const trial = button(txt('quickLab'),()=> {
+      mode.value='lab';
+      mode.dispatchEvent(new Event('change'));
+      node.requestSubmit(submit);
+    },'secondary');
+    aside.append(summaryPanel(null,lang,0),title,note('labHint'),trial);
+    panel.append(aside);
   }
   function baselineRows() { return active.report?.findings ?? []; }
   function sourceRows() {
@@ -620,7 +640,13 @@ export function createProofStudio(root,{request,encodeFile,fileBytes,saveBlob,on
       const id=key.keyId||key.kid; const jwk=key.publicJwk||key.jwk||key.publicKey;
       li.append(element('strong',(id===keys.activeKeyId?txt('active'):txt('historical'))+' · '+id),
         element('span',txt('fingerprint')+' · '+key.fingerprint,'fingerprint'));
-      if (jwk) li.append(details('JWK',disclosureValue(jwk)));
+      if (jwk) {
+        li.append(details('JWK',disclosureValue(jwk)));
+        if (jwk.kty === 'OKP' && jwk.crv === 'Ed25519' && typeof jwk.x === 'string' && typeof jwk.kid === 'string') {
+          const publicKey={kty:'OKP',crv:'Ed25519',x:jwk.x,kid:jwk.kid};
+          li.append(button(txt('exportKey'),()=>saveBlob(new Blob([JSON.stringify(publicKey,null,2)+'\n'],{type:'application/json'}),'authzledger-public-'+String(id).replace(/[^A-Za-z0-9_-]/g,'_')+'.json'),'secondary slim'));
+        }
+      }
       list.append(li);
     }
     host.append(list);

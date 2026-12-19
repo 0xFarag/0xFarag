@@ -3,6 +3,7 @@ import {reputationMessages} from './file-reputation-texts.mjs';
 export const languages = ["de", "en", "fr", "it", "ar"];
 export const messages = {
   ...reputationMessages,
+  "gateDescription":["Prüfe Belege, dokumentiere Retests und übergib signierte Berichte.","Review evidence, record retests and hand over signed reports.","Examinez les preuves, consignez les nouveaux tests et remettez des rapports signés.","Esamina le prove, registra i nuovi test e consegna rapporti firmati.","راجع الأدلة وسجّل إعادة الاختبار وسلّم التقارير الموقّعة."],
   "proofStudio": ["Proof-Workbench","Proof workbench","Atelier de preuve","Atelier delle prove","مساحة الأدلة"],
   "loginIdentity": ["E-Mail oder bestehender Benutzername","Email or existing username","E-mail ou identifiant existant","E-mail o nome utente esistente","البريد الإلكتروني أو اسم المستخدم الحالي"],
   "zapRisk": [

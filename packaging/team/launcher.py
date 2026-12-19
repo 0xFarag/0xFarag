@@ -195,17 +195,85 @@ def guide_files():
     return {name: path for name, path in guides.items() if path.is_file()}
 
 
+DESKTOP_TEXT.update({
+    'profile': ['Separates Testprofil', 'Isolated test profile', 'Profil de test distinct',
+                'Profilo di test separato', 'ملف اختبار منفصل'],
+    'custom': ['Eigenes Datenverzeichnis', 'Custom data folder', 'Dossier personnalisé',
+               'Cartella personalizzata', 'مجلد بيانات مخصص'],
+    'create': ['Konto erstellen und starten', 'Create account and start',
+               'Créer le compte et démarrer', 'Crea account e avvia', 'إنشاء حساب والبدء'],
+    'ready': ['Arbeitsbereich bereit', 'Workspace ready', 'Espace de travail prêt',
+              'Area di lavoro pronta', 'مساحة العمل جاهزة'],
+    'local': ['Lokale Adresse', 'Local address', 'Adresse locale', 'Indirizzo locale', 'العنوان المحلي'],
+    'stop': ['Dienst beenden', 'Stop service', 'Arrêter le service',
+             'Arresta servizio', 'إيقاف الخدمة'],
+    'browser': ['Öffnen Sie die lokale Adresse in Ihrem Browser.', 'Open the local address in your browser.',
+                'Ouvrez l’adresse locale dans votre navigateur.', 'Apri l’indirizzo locale nel browser.',
+                'افتح العنوان المحلي في المتصفح.'],
+    'start': ['Dienst wird gestartet …', 'Starting service …', 'Démarrage du service …',
+              'Avvio del servizio …', 'جارٍ بدء الخدمة …'],
+})
+
+TEST_HOME = Path.home() / '.authzledger-team-test-1507'
+BG, PANEL, FIELD = '#080f1c', '#101d30', '#091423'
+TEXT, MUTED, BORDER = '#f1f6ff', '#b1c2d9', '#2c405e'
+TEAL, GOLD, ERROR = '#58e9d9', '#ebb962', '#ff9e9e'
+
+
+# Fixed visual forms for Tk 8.6 on X11, which has no Arabic shaping.
+# Generated from the static translations above with FriBidi. Never used for input.
+AR_X11 = {
+    'name': 'ﺔﻴﺑﺮﻌﻟﺍ',
+    'guides': 'ﺔﻟﺩﻷﺍ',
+    'licence': 'ﺔﺜﻟﺎﺜﻟﺍ ﻑﺍﺮﻃﻷﺍ ﺕﺍﺭﺎﻌﺷﺇﻭ ﺔﺼﺧﺮﻟﺍ',
+    'tagline': 'ﺯﺎﻬﺠﻟﺍ ﺍﺬﻫ ﻰﻠﻋ ﺔﺻﺎﺨﻟﺍ ﻞﻤﻌﻟﺍ ﺔﺣﺎﺴﻣ',
+    'setup': 'ﻲﻟﻭﻷﺍ ﺩﺍﺪﻋﻹﺍ',
+    'user': 'ﻝﻭﻷﺍ ﻝﻭﺆﺴﻤﻟﺍ ﺏﺎﺴﺤﻟ ﻲﻧﻭﺮﺘﻜﻟﻹﺍ ﺪﻳﺮﺒﻟﺍ',
+    'pass': '(ﺎًﻓﺮﺤﻣ 256 ﻰﻟﺇ 12 ﻦﻣ) ﺓﺪﻳﺪﺠﻟﺍ ﻝﻭﺆﺴﻤﻟﺍ ﺭﻭﺮﻣ ﺔﻤﻠﻛ',
+    'confirm': 'ﺪﻴﻛﺄﺘﻠﻟ ﺭﻭﺮﻤﻟﺍ ﺔﻤﻠﻛ ﻝﺎﺧﺩﺇ ﺍﻭﺪﻴﻋﺃ',
+    'mismatch': '.ﻦﻴﺘﻘﺑﺎﻄﺘﻣ ﺮﻴﻏ ﺭﻭﺮﻤﻟﺍ ﺎﺘﻤﻠﻛ',
+    'invalid_email': 'ﺎﺤًﻟﺎﺻ ﻲﻧﻭﺮﺘﻜﻟﺇ ﺪﻳﺮﺑ ﻥﺍﻮﻨﻋ ﻞﺧﺩﺃ\n.name@example.com ﻞﺜﻣ',
+    'invalid_password_length': '.ﺎًﻓﺮﺤﻣ 256 ﻰﻟﺇ 12 ﻦﻣ ﺭﻭﺮﻤﻟﺍ ﺔﻤﻠﻛ ﻥﻮّﻜﺘﺗ ﻥﺃ ﺐﺠﻳ',
+    'running': '.ﻞﻴﻐﺸﺘﻟﺍ ﺪﻴﻗ ﺔﻴﻠﺤﻤﻟﺍ ﺔﻣﺪﺨﻟﺍ\n.ﻞﻤﻌﻟﺍ ءﺎﻨﺛﺃ ﺔﺣﻮﺘﻔﻣ ﺓﺬﻓﺎﻨﻟﺍ ﻩﺬﻫ ﺍﻮﻘﺑﺃ',
+    'open': 'ﺢﻔﺼﺘﻤﻟﺍ ﻲﻓ ﻞﻤﻌﻟﺍ ﺔﺣﺎﺴﻣ ﺢﺘﻓ',
+    'next': 'ﺔﻌﺑﺎﺘﻣ',
+    'profile': 'ﻞﺼﻔﻨﻣ ﺭﺎﺒﺘﺧﺍ ﻒﻠﻣ',
+    'custom': 'ﺺﺼﺨﻣ ﺕﺎﻧﺎﻴﺑ ﺪﻠﺠﻣ',
+    'create': 'ءﺪﺒﻟﺍﻭ ﺏﺎﺴﺣ ءﺎﺸﻧﺇ',
+    'ready': 'ﺓﺰﻫﺎﺟ ﻞﻤﻌﻟﺍ ﺔﺣﺎﺴﻣ',
+    'local': 'ﻲﻠﺤﻤﻟﺍ ﻥﺍﻮﻨﻌﻟﺍ',
+    'stop': 'ﺔﻣﺪﺨﻟﺍ ﻑﺎﻘﻳﺇ',
+    'browser': '.ﺢﻔﺼﺘﻤﻟﺍ ﻲﻓ ﻲﻠﺤﻤﻟﺍ ﻥﺍﻮﻨﻌﻟﺍ ﺢﺘﻓﺍ',
+    'start': '… ﺔﻣﺪﺨﻟﺍ ءﺪﺑ ﺭٍﺎﺟ',
+}
+
+
+def desktop_scaling():
+    """Use system DPI on Windows before Tk creates its first native window."""
+    if sys.platform == 'win32':
+        import ctypes
+        try:
+            ctypes.windll.user32.SetProcessDPIAware()
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('AuthzLedger.Team.Test.1507')
+        except (AttributeError, OSError):
+            pass
+
+
 def show_documents(root, files, title):
     import tkinter as tk
     from tkinter import ttk
-    view = tk.Toplevel(root)
+    view = tk.Toplevel(root, bg=BG)
     view.title('AuthzLedger Team · ' + title)
-    view.geometry('760x500')
-    frame = ttk.Frame(view, padding=12)
-    frame.pack(expand=True, fill='both')
-    pick = ttk.Combobox(frame, state='readonly', values=list(files), width=70)
-    pick.pack(fill='x', pady=(0, 8))
-    body = tk.Text(frame, wrap='word', width=85, height=22)
+    sw, sh = view.winfo_screenwidth(), view.winfo_screenheight()
+    view.geometry(f'{min(870, sw - 50)}x{min(675, sh - 95)}')
+    frame = tk.Frame(view, bg=BG)
+    frame.pack(expand=True, fill='both', padx=18, pady=18)
+    pick = ttk.Combobox(frame, state='readonly', values=list(files), width=45)
+    pick.pack(fill='x', pady=(0, 12))
+    body = tk.Text(frame, wrap='word', width=60, height=15, font='TkTextFont',
+                   bg=PANEL, fg=TEXT, padx=14, pady=12, spacing3=4,
+                   selectbackground=TEAL, selectforeground=BG,
+                   relief='flat', highlightcolor=TEAL, highlightbackground=BORDER, highlightthickness=1)
     body.pack(side='left', fill='both', expand=True)
     scroll = ttk.Scrollbar(frame, orient='vertical', command=body.yview)
     scroll.pack(side='right', fill='y')
@@ -216,13 +284,16 @@ def show_documents(root, files, title):
         body.delete('1.0', 'end')
         body.insert('end', files[pick.get()].read_text(encoding='utf-8', errors='replace'))
         body.configure(state='disabled')
+        body.yview_moveto(0)
     pick.bind('<<ComboboxSelected>>', read_file)
+    view.bind('<Escape>', lambda _: view.destroy())
     pick.current(0)
     read_file()
+    pick.focus_set()
 
 
 def setup_admin(directory, root, language, tr):
-    """Ask locally before opening any HTTP listener. Cancel leaves the workspace unclaimed."""
+    """Legacy dialog helper for integrations. Desktop.setup() uses a single form."""
     from tkinter import messagebox, simpledialog
     address = None
     while address is None:
@@ -250,53 +321,320 @@ def setup_admin(directory, root, language, tr):
         return True
 
 
+class Desktop:
+    """Keep the initial settings, local service and help in one native window."""
+
+    def __init__(self, root, directory):
+        import tkinter as tk
+        from tkinter import ttk
+        from team.server import STATIC
+        self.root, self.directory = root, directory
+        self.language = (locale.getlocale()[0] or 'de').lower().split('_')[0]
+        self.language = {'german':'de', 'english':'en', 'french':'fr', 'italian':'it',
+                         'arabic':'ar'}.get(self.language, self.language)
+        self.arabic_x11 = root.tk.call('tk', 'windowingsystem') == 'x11' and tk.TkVersion <= 8.6
+        self.names = dict(LANGUAGES)
+        if self.arabic_x11:
+            self.names['ar'] = AR_X11['name']
+        if self.language not in LANGUAGES:
+            self.language = 'de'
+        self.labels, self.entries = [], {}
+        self.error_key = None
+        self.url = None
+        root.title('AuthzLedger Team  ·  Test 1.5.0.7')
+        root.configure(bg=BG)
+        self.scale = max(0.85, root.winfo_fpixels('1i') / 96)
+        self.font = ('Segoe UI' if sys.platform == 'win32' else 'DejaVu Sans')
+        self.mono = ('Consolas' if sys.platform == 'win32' else 'DejaVu Sans Mono')
+        self.icon = tk.PhotoImage(master=root, file=str(STATIC / 'logo.png'))
+        root.iconphoto(True, self.icon)
+        self.mark = self.icon.subsample(max(1, round(self.icon.width() / self.px(44))))
+        style = ttk.Style(root)
+        style.theme_use('clam')
+        style.configure('TCombobox', fieldbackground=PANEL, foreground=TEXT, background=PANEL,
+                        darkcolor=PANEL, lightcolor=PANEL, arrowcolor=TEAL,
+                        bordercolor=BORDER, padding=self.px(6))
+        style.map('TCombobox', fieldbackground=[('readonly', PANEL)],
+                  foreground=[('readonly', TEXT)], bordercolor=[('focus', TEAL)],
+                  selectbackground=[('readonly', PANEL)], selectforeground=[('readonly', TEXT)])
+        style.configure('Vertical.TScrollbar', troughcolor=BG, background=BORDER,
+                        bordercolor=BG, arrowcolor=TEXT, darkcolor=BG, lightcolor=BORDER)
+        root.option_add('*TCombobox*Listbox.background', PANEL)
+        root.option_add('*TCombobox*Listbox.foreground', TEXT)
+        root.option_add('*TCombobox*Listbox.selectBackground', TEAL)
+        root.option_add('*TCombobox*Listbox.selectForeground', BG)
+
+        # Scroll when the desktop is small or the system uses large fonts.
+        root.grid_rowconfigure(0, weight=1)
+        root.grid_columnconfigure(0, weight=1)
+        self.canvas = tk.Canvas(root, bg=BG, bd=0, highlightthickness=0, takefocus=0)
+        self.canvas.grid(row=0, column=0, sticky='nsew')
+        self.scroll = ttk.Scrollbar(root, orient='vertical', command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self.scroll.set)
+        self.page = tk.Frame(self.canvas, bg=BG)
+        self.frame_id = self.canvas.create_window(0, 0, anchor='nw', window=self.page)
+        self.canvas.bind('<Configure>', self.resize)
+        self.page.bind('<Configure>', self.fit)
+        root.bind('<FocusIn>', self.keep_visible, add='+')
+        root.bind('<MouseWheel>', self.wheel)
+        root.bind('<Button-4>', self.wheel)
+        root.bind('<Button-5>', self.wheel)
+        root.bind('<Next>', lambda _: self.canvas.yview_scroll(1, 'pages'))
+        root.bind('<Prior>', lambda _: self.canvas.yview_scroll(-1, 'pages'))
+        self.pad = self.px(24)
+        header = tk.Frame(self.page, bg=BG)
+        header.pack(fill='x', padx=self.pad, pady=(self.px(18), self.px(16)))
+        self.locale = ttk.Combobox(header, state='readonly', values=list(self.names.values()),
+                                   width=11, font=(self.font, 10))
+        self.locale.set(self.names[self.language])
+        self.locale.pack(side='right')
+        self.locale.bind('<<ComboboxSelected>>', self.set_language)
+        self.locale.bind('<MouseWheel>', lambda _: 'break')
+        tk.Label(header, image=self.mark, bg=BG, bd=0, padx=0, pady=0).pack(side='left')
+        tk.Label(header, text='AuthzLedger', bg=BG, fg=TEXT, font=(self.font, 15, 'bold')).pack(
+            side='left', padx=(self.px(9), self.px(5)))
+        tk.Label(header, text='TEAM', bg=BG, fg=GOLD, font=(self.mono, 10, 'bold')).pack(side='left')
+
+        outer = tk.Frame(self.page, bg=PANEL, highlightthickness=1, highlightbackground=BORDER)
+        outer.pack(fill='x', padx=self.pad)
+        self.accent = tk.Frame(outer, height=self.px(2), bg=GOLD)
+        self.accent.pack(fill='x')
+        self.content = tk.Frame(outer, bg=PANEL)
+        self.content.pack(fill='x', padx=self.pad, pady=self.px(18))
+        self.heading = self.label(self.content, 'setup', TEXT, 19, bold=True)
+        self.subtitle = self.label(self.content, 'tagline', MUTED, 10)
+        self.form = tk.Frame(self.content, bg=PANEL)
+        self.form.pack(fill='x', pady=(self.px(6), 0))
+        self.notice = tk.Label(self.content, text='', bg=PANEL, fg=ERROR, font=(self.font, 10),
+                               justify='left', anchor='w', bd=0)
+        self.notice.bind('<Configure>', lambda event: self.notice.configure(wraplength=max(80,event.width - 6)))
+        self.primary = self.button(self.content, 'create', self.submit, True)
+        self.primary.pack(fill='x', pady=(self.px(16), 0))
+        footer = tk.Frame(self.page, bg=BG)
+        footer.pack(fill='x', padx=self.pad, pady=(self.px(15), self.px(18)))
+        self.label(footer, 'profile' if directory == TEST_HOME else 'custom', MUTED, 9)
+        tk.Label(footer, bg=BG, fg=GOLD, text='TEST  1.5.0.7', font=(self.mono, 9, 'bold'),
+                 bd=0, padx=0, pady=0).place(relx=1, rely=.5, anchor='e')
+
+    def px(self, val):
+        return round(val * self.scale)
+
+    def tr(self, key):
+        if self.language == 'ar' and self.arabic_x11:
+            return AR_X11[key]
+        return DESKTOP_TEXT[key][tuple(LANGUAGES).index(self.language)]
+
+    def label(self, parent, key, color, size, bold=False, top=0):
+        import tkinter as tk
+        label = tk.Label(parent, text=self.tr(key), fg=color, bg=parent['bg'],
+                         anchor='w', justify='left', bd=0, padx=0, pady=self.px(2),
+                         font=(self.font, size, 'bold' if bold else 'normal'), wraplength=self.px(462))
+        label.pack(fill='x', pady=(self.px(top),0))
+        if parent is not self.page and parent['bg'] == PANEL:
+            label.bind('<Configure>', lambda event: label.configure(wraplength=max(80, event.width - 6)))
+            if self.language == 'ar':
+                label.configure(anchor='e', justify='right')
+        self.labels.append((label, key))
+        return label
+
+    def button(self, parent, key, command, primary=False):
+        import tkinter as tk
+        btn = tk.Button(parent, text=self.tr(key), command=command,
+                        bg=TEAL if primary else FIELD, fg=BG if primary else TEXT,
+                        activebackground='#91f5eb' if primary else '#223957',
+                        activeforeground=BG if primary else TEXT, cursor='hand2',
+                        font=(self.font, 11 if primary else 10, 'bold' if primary else 'normal'),
+                        relief='flat', bd=0, highlightthickness=2, highlightbackground=parent['bg'],
+                        highlightcolor=GOLD, padx=self.px(9), pady=self.px(9), wraplength=self.px(380))
+        btn.bind('<Return>', lambda _: btn.invoke())
+        self.labels.append((btn, key))
+        return btn
+
+    def set_language(self, _event=None):
+        self.language = tuple(LANGUAGES)[self.locale.current()]
+        self.locale.selection_clear()
+        for widget, key in self.labels:
+            if widget.winfo_exists():
+                widget.configure(text=self.tr(key))
+                if widget.winfo_class() == 'Label' and widget['bg'] == PANEL:
+                    rtl = self.language == 'ar'
+                    widget.configure(anchor='e' if rtl else 'w', justify='right' if rtl else 'left')
+        if self.error_key:
+            rtl = self.language == 'ar'
+            self.notice.configure(text=self.tr(self.error_key), anchor='e' if rtl else 'w',
+                                  justify='right' if rtl else 'left')
+
+    def resize(self, event):
+        self.canvas.itemconfigure(self.frame_id, width=event.width)
+        self.fit()
+
+    def fit(self, _event=None):
+        self.canvas.configure(scrollregion=self.canvas.bbox('all'))
+        if self.page.winfo_reqheight() > self.canvas.winfo_height() + 1:
+            self.scroll.grid(row=0, column=1, sticky='ns')
+        else:
+            self.scroll.grid_remove()
+            self.canvas.yview_moveto(0)
+
+    def wheel(self, event):
+        if self.scroll.winfo_ismapped():
+            direction = -1 if event.num == 4 or event.delta > 0 else 1
+            self.canvas.yview_scroll(direction, 'units')
+
+    def keep_visible(self, event):
+        if event.widget is self.root or not event.widget.winfo_ismapped():
+            return
+        y = event.widget.winfo_rooty() - self.page.winfo_rooty()
+        h = event.widget.winfo_height() + self.px(10)
+        top = self.canvas.canvasy(0)
+        if y < top or y + h > top + self.canvas.winfo_height():
+            self.canvas.yview_moveto(max(0, y-self.px(28)) / max(1,self.page.winfo_height()))
+
+    def size_window(self):
+        sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        width = min(self.px(592), sw - 28)
+        self.root.minsize(min(self.px(440), width), min(self.px(315), sh - 90))
+        self.root.geometry(f'{width}x{max(240, min(self.px(560), sh-90))}')
+        self.root.update_idletasks()
+        height = min(self.page.winfo_reqheight() + 2, sh - 90)
+        self.root.geometry(f'{width}x{height}')
+        self.root.update_idletasks()
+
+    def error(self, key=None, focus=None):
+        self.error_key = key
+        if not key:
+            self.notice.pack_forget()
+            return
+        rtl = self.language == 'ar'
+        self.notice.configure(text=self.tr(key), anchor='e' if rtl else 'w',
+                              justify='right' if rtl else 'left')
+        self.notice.pack_forget()
+        if focus:
+            self.notice.pack(in_=self.form, after=focus.master, fill='x', pady=(self.px(4), 0))
+        else:
+            self.notice.pack(before=self.primary, fill='x', pady=(self.px(8), 0))
+        if focus:
+            focus.focus_set()
+            focus.selection_range(0, 'end')
+        self.root.update_idletasks()
+        if self.scroll.winfo_ismapped():
+            # Grow only if the user has not manually reduced the window.
+            current, desired = self.root.winfo_height(), self.page.winfo_reqheight()+2
+            if self.px(415) < current < desired <= self.root.winfo_screenheight()-90:
+                self.root.geometry(f'{self.root.winfo_width()}x{desired}')
+                self.root.update_idletasks()
+            y = (focus or self.notice).winfo_rooty() - self.page.winfo_rooty()
+            self.canvas.yview_moveto(max(0, y-self.px(42)) / max(1,self.page.winfo_height()))
+
+    def setup(self):
+        import tkinter as tk
+        self.proceed = tk.BooleanVar(self.root, False)
+        for key in ('user', 'pass', 'confirm'):
+            self.label(self.form, key, TEXT, 10, top=9)
+            box = tk.Frame(self.form, bg=FIELD, highlightthickness=1, highlightbackground=BORDER)
+            box.pack(fill='x', pady=(self.px(4),0))
+            entry = tk.Entry(box, bg=FIELD, fg=TEXT, relief='flat', bd=0, highlightthickness=0, insertbackground=TEAL,
+                             selectbackground=TEAL, selectforeground=BG, show='' if key == 'user' else '*',
+                             font=(self.font, 11), exportselection=False)
+            entry.pack(fill='x', padx=self.px(10), pady=self.px(8))
+            entry.bind('<FocusIn>', lambda _, frame=box: frame.configure(highlightbackground=TEAL))
+            entry.bind('<FocusOut>', lambda _, frame=box: frame.configure(highlightbackground=BORDER))
+            entry.bind('<Return>', lambda _, field=key: self.next_field(field))
+            self.entries[key] = entry
+        self.size_window()
+        self.entries['user'].focus_set()
+        cancel = lambda: self.proceed.set(False)
+        self.root.protocol('WM_DELETE_WINDOW', cancel)
+        self.root.wait_variable(self.proceed)
+        self.root.protocol('WM_DELETE_WINDOW', self.root.destroy)
+        return self.proceed.get()
+
+    def next_field(self, field):
+        if field == 'confirm':
+            self.submit()
+        else:
+            self.entries['pass' if field == 'user' else 'confirm'].focus_set()
+
+    def submit(self):
+        if not self.entries:
+            return
+        try:
+            user = email_identity(self.entries['user'].get().strip())
+        except ApiError:
+            return self.error('invalid_email', self.entries['user'])
+        password = self.entries['pass'].get()
+        if not 12 <= len(password) <= 256:
+            return self.error('invalid_password_length', self.entries['pass'])
+        if password != self.entries['confirm'].get():
+            return self.error('mismatch', self.entries['confirm'])
+        try:
+            bootstrap(self.directory, user, password, locale=self.language)
+        except ApiError as exc:
+            if exc.code in ('invalid_email', 'invalid_password_length'):
+                return self.error(exc.code)
+            self.fatal = exc
+            self.proceed.set(False)
+            return
+        except Exception as exc:
+            self.fatal = exc
+            self.proceed.set(False)
+            return
+        for entry in self.entries.values():
+            entry.delete(0, 'end')
+        self.entries.clear()
+        self.primary.configure(state='disabled', text=self.tr('start'))
+        self.proceed.set(True)
+
+    def running(self, url, guides, notices):
+        import tkinter as tk
+        self.url = url
+        self.error()
+        for child in self.form.winfo_children():
+            child.destroy()
+        self.labels = [(widget, key) for widget, key in self.labels
+                       if widget.winfo_exists() and widget not in (self.heading, self.subtitle, self.primary)]
+        self.accent.configure(bg=TEAL)
+        self.labels.extend([(self.heading,'ready'), (self.subtitle,'running'), (self.primary,'open')])
+        self.primary.configure(command=self.open_browser, state='normal')
+        self.set_language()
+        self.label(self.form,'local', MUTED, 10, top=10)
+        address_box = tk.Frame(self.form, bg=FIELD, highlightthickness=1, highlightbackground=BORDER)
+        address_box.pack(fill='x', pady=(self.px(4), 0))
+        address = tk.Entry(address_box, font=(self.mono, 11), relief='flat', bd=0, fg=TEAL,
+                           selectbackground=TEAL, selectforeground=BG, readonlybackground=FIELD,
+                           highlightthickness=0)
+        address.insert(0, url)
+        address.configure(state='readonly')
+        address.pack(fill='x', padx=self.px(10), pady=self.px(9))
+        address.bind('<FocusIn>', lambda _: address_box.configure(highlightbackground=TEAL))
+        address.bind('<FocusOut>', lambda _: address_box.configure(highlightbackground=BORDER))
+        for files, key in [(guides, 'guides'), (notices, 'licence')]:
+            if files:
+                self.button(self.form, key, lambda docs=files, name=key: show_documents(
+                    self.root, docs, self.tr(name))).pack(fill='x', pady=(self.px(7),0))
+        self.button(self.content, 'stop', self.root.destroy).pack(fill='x', pady=(self.px(6),0))
+        self.size_window()
+        self.canvas.yview_moveto(0)
+        self.primary.focus_set()
+
+    def open_browser(self):
+        try:
+            ok = webbrowser.open(self.url)
+        except (webbrowser.Error, OSError):
+            ok = False
+        self.error(None if ok else 'browser')
+
+
 def launch(directory, test_window=False):
     import tkinter as tk
-    from tkinter import messagebox, ttk
+    from tkinter import messagebox
+    desktop_scaling()
     root = tk.Tk()
-    root.title('AuthzLedger Team')
-    language = (locale.getlocale()[0] or 'de').split('_')[0].lower()
-    if language not in LANGUAGES:
-        language = 'de'
-    def tr(key):
-        return DESKTOP_TEXT[key][list(LANGUAGES).index(language)]
-    root.geometry('560x310')
-    root.minsize(480, 300)
-    panel = ttk.Frame(root, padding=24)
-    panel.pack(expand=True, fill='both')
-    ttk.Label(panel, text='AuthzLedger Team', font=('TkDefaultFont', 19, 'bold')).pack(anchor='w')
-    ttk.Label(panel, text='© Nasser Aldin Farag (0xFarag). All rights reserved.').pack(side='bottom', anchor='w')
-    label = ttk.Label(panel, text=tr('tagline'), wraplength=445)
-    label.pack(anchor='w', pady=(8, 16))
-    if not test_window:
-        picker = ttk.Frame(panel)
-        picker.pack(anchor='w', fill='x', pady=(0, 8))
-        selected = tk.StringVar(value=LANGUAGES[language])
-        selector = ttk.Combobox(picker, state='readonly', textvariable=selected, values=list(LANGUAGES.values()), width=17)
-        selector.pack(side='left')
-        proceed = tk.BooleanVar(value=False)
-        next_button = ttk.Button(picker, text=tr('next'), command=lambda: proceed.set(True))
-        next_button.pack(side='left', padx=8)
-        def set_language(_event):
-            nonlocal language
-            language = next(code for code, name in LANGUAGES.items() if name == selected.get())
-            label.configure(text=tr('tagline'))
-            next_button.configure(text=tr('next'))
-        selector.bind('<<ComboboxSelected>>', set_language)
-        closing = []
-        def close_picker():
-            closing.append(True)
-            proceed.set(True)
-        root.protocol('WM_DELETE_WINDOW', close_picker)
-        selector.focus_set()
-        root.wait_variable(proceed)
-        if closing:
-            root.destroy()
-            return
-        root.protocol('WM_DELETE_WINDOW', root.destroy)
-        picker.destroy()
     try:
-        if needs_bootstrap(directory) and not setup_admin(directory, root, language, tr):
+        ui = Desktop(root, directory)
+        if needs_bootstrap(directory) and not ui.setup():
+            if hasattr(ui, 'fatal'):
+                raise ui.fatal
             root.destroy()
             return
         server = make_server(directory, host='127.0.0.1', port=0)
@@ -304,50 +642,38 @@ def launch(directory, test_window=False):
         if test_window:
             root.destroy()
             raise
-        messages = {key: tr(key) for key in ('invalid_email', 'invalid_password_length')}
-        messagebox.showerror('AuthzLedger Team', messages.get(str(error), str(error)), parent=root)
+        messagebox.showerror('AuthzLedger Team', str(error), parent=root)
         root.destroy()
         return
     worker = threading.Thread(target=server.serve_forever, daemon=True)
     worker.start()
-    url = f'http://127.0.0.1:{server.server_address[1]}/'
-    label.configure(text=tr('running'))
-    ttk.Button(panel, text=tr('open'), command=lambda: webbrowser.open(url)).pack(anchor='w')
-    address = ttk.Entry(panel, width=40)
-    address.insert(0, url)
-    address.configure(state='readonly')
-    address.pack(anchor='w',pady=(10, 0))
-    docs_row = ttk.Frame(panel)
-    docs_row.pack(anchor='w', pady=(10, 0))
-    guides = guide_files()
-    if guides:
-        ttk.Button(docs_row, text=tr('guides'), command=lambda: show_documents(root, guides, tr('guides'))).pack(side='left', padx=(0, 8))
-    notices = legal_files()
-    if notices:
-        ttk.Button(docs_row, text=tr('licence'), command=lambda: show_documents(root, notices, tr('licence'))).pack(side='left')
     errors = []
-    if test_window:
-        def check_window():
-            try:
-                if set(GUIDES) != guides.keys():
-                    raise RuntimeError('Packaged user guides are missing')
-                if not {'LICENSE','NOTICE.txt','THIRD-PARTY.md'} <= notices.keys():
-                    raise RuntimeError('Packaged license or third-party notices are missing')
-                if getattr(sys, 'frozen', False) and 'third-party/INVENTORY.json' not in notices:
-                    raise RuntimeError('Packaged dependency license inventory is missing')
-                if not root.winfo_ismapped():
-                    raise RuntimeError('The desktop window did not open')
-                with urllib.request.urlopen(url, timeout=10) as response:
-                    if response.status != 200 or b'AuthzLedger' not in response.read():
-                        raise RuntimeError('The desktop workspace did not respond')
-            except Exception as error:
-                errors.append(error)
-            finally:
-                root.destroy()
-        root.after(300, check_window)
-    else:
-        root.after_idle(lambda: webbrowser.open(url))
     try:
+        url = f'http://127.0.0.1:{server.server_address[1]}/'
+        guides = guide_files()
+        notices = legal_files()
+        ui.running(url, guides, notices)
+        if test_window:
+            def check_window():
+                try:
+                    if set(GUIDES) != guides.keys():
+                        raise RuntimeError('Packaged user guides are missing')
+                    if not {'LICENSE','NOTICE.txt','THIRD-PARTY.md'} <= notices.keys():
+                        raise RuntimeError('Packaged license or third-party notices are missing')
+                    if getattr(sys, 'frozen', False) and 'third-party/INVENTORY.json' not in notices:
+                        raise RuntimeError('Packaged dependency license inventory is missing')
+                    if not root.winfo_ismapped():
+                        raise RuntimeError('The desktop window did not open')
+                    with urllib.request.urlopen(url, timeout=10) as response:
+                        if response.status != 200 or b'AuthzLedger' not in response.read():
+                            raise RuntimeError('The desktop workspace did not respond')
+                except Exception as error:
+                    errors.append(error)
+                finally:
+                    root.destroy()
+            root.after(300, check_window)
+        else:
+            root.after_idle(ui.open_browser)
         root.mainloop()
     finally:
         server.shutdown()
@@ -361,7 +687,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='AuthzLedger Team desktop launcher')
     parser.add_argument('--self-test', action='store_true')
     parser.add_argument('--gui-self-test', action='store_true')
-    parser.add_argument('--data-dir', type=Path, default=Path.home() / '.authzledger-team')
+    parser.add_argument('--data-dir', type=Path, default=TEST_HOME)
     args = parser.parse_args()
     if args.gui_self_test:
         with tempfile.TemporaryDirectory() as temp:

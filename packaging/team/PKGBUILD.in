@@ -7,7 +7,7 @@ arch=('any')
 url='https://authzledger.com'
 license=('LicenseRef-AuthzLedger')
 depends=('python>=3.10' 'python-cryptography' 'python-reportlab' 'tk')
-source=("https://github.com/0xFarag/0xFarag/releases/download/team-${pkgver}/authzledger-team-${pkgver}.tar.gz")
+source=("authzledger-team-${pkgver}.tar.gz")
 sha256sums=('@SHA256@')
 
 package() {

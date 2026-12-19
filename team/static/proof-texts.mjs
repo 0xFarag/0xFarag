@@ -1,5 +1,7 @@
 // © Nasser Aldin Farag (0xFarag). All rights reserved.
 const copy = {
+  quickLab:['Testlauf starten','Start test run','Démarrer le test'],
+  exportKey:['Öffentlichen Schlüssel speichern','Save public key','Enregistrer la clé publique'],
   chooseFormat: ['Format auswählen','Select a format','Choisir un format'],
   detectedFormat: ['Erkanntes Format','Detected format','Format détecté'],
   unknownFormat: ['Format konnte nicht eindeutig erkannt werden. Wähle es für diese Datei aus.','Select the format for this file. It could not be identified automatically.','Sélectionnez le format du fichier. La reconnaissance automatique est incertaine.'],

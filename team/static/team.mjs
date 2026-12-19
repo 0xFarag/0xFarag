@@ -1,4 +1,5 @@
 // © Nasser Aldin Farag (0xFarag). All rights reserved.
+import {mountShell} from './console.mjs';
 import {languages, messages} from './texts.mjs';
 import {createReviewPanel} from './review-record.mjs';
 import {indexPanel} from './evidence-index.mjs';
@@ -658,6 +659,7 @@ $('team-form').addEventListener('submit',run(async () => {
   if (!scoped(epoch)) return;
   await signedIn(await request('/api/session'),team.id); notice('success');
 }));
+mountShell();
 translate((navigator.language || '').slice(0,2));
 try {
   const data = await request('/api/session');

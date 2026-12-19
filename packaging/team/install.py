@@ -25,6 +25,10 @@ for name in ['authzledger-team','authzledger-team-desktop']:
     install_file('packaging/team/' + name, 'usr/bin/' + name, 0o755)
 install_file('packaging/team/authzledger-team.desktop', 'usr/share/applications/authzledger-team.desktop')
 install_file('public/assets/authzledger-logo.png', 'usr/share/icons/hicolor/256x256/apps/authzledger-team.png')
+for size,name in [(16,'favicon-16'),(32,'favicon-32'),(48,'favicon-48'),(192,'icon-192'),(512,'icon-512')]:
+    install_file('team/static/'+name+'.png',f'usr/share/icons/hicolor/{size}x{size}/apps/authzledger-team.png')
+for family in ['Outfit','Fraunces']:
+    install_file('team/static/fonts/'+family+'-OFL.txt','usr/share/doc/authzledger-team/'+family+'-OFL.txt')
 install_file('LICENSE','usr/share/licenses/authzledger-team/LICENSE')
 install_file('NOTICE.txt','usr/share/licenses/authzledger-team/NOTICE.txt')
 install_file('packaging/team/README.md','usr/share/doc/authzledger-team/README.md')

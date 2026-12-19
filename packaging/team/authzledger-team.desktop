@@ -1,7 +1,7 @@
 # © Nasser Aldin Farag (0xFarag). All rights reserved.
 [Desktop Entry]
 Type=Application
-Name=AuthzLedger Team
+Name=AuthzLedger Team · Test 1.5.0.7
 Comment=Open the private AuthzLedger Team workspace
 Comment[de]=Den privaten AuthzLedger-Teamarbeitsbereich öffnen
 Exec=authzledger-team-desktop
